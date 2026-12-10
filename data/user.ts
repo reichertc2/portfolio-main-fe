@@ -17,7 +17,7 @@ export const user: IUserData = {
         quickDescription: "Full Stack Engineer (C#, TypeScript, Azure) who turns messy business processes into working software.",
         workStatus: {
             contract: true,
-            fullTime: false,
+            fullTime: true,
             notOpen: false
         },
         profileURL: "https://github.com/reichertc2/portfolio-main-fe",
@@ -31,7 +31,7 @@ export const user: IUserData = {
             "Hello. I'm Chris, a full-stack software developer who enjoys creating and automating processes through code. I started with Excel, moved into JavaScript, and found my stride in Python.",
             "Before software, I served in the U.S. Army National Guard as an officer, company commander, and AH-64D Apache attack helicopter pilot.",
             "I returned to programming after hitting Excel’s limits on data and automation. That frustration led me to Code Fellows, where I completed an advanced full-stack program and discovered a genuine love for building software.",
-            "There isn’t a stack or ecosystem I won’t learn. In my current roles I’ve shipped production work in TypeScript, C#, React, Next.js, and Python across Azure, and I continue expanding into whatever tools the problem demands."
+            "There isn’t a stack or ecosystem I won’t learn. In my current roles I’ve shipped production work in TypeScript, C#, React, Next.js, and Python across Azure, and I continue expanding into whatever tools the problem demands—including AI-assisted automation and process tools."
         ],
         languages: [
             "C#",
@@ -58,7 +58,12 @@ export const user: IUserData = {
             Position: "Full Stack Software Developer",
             CompanyURL: "https://www.medicalsolutions.com/",
             Tenure: "December 2024 - Present",
-            BulletPoints: [],
+            BulletPoints: [
+                "Build and ship full-stack features in C#, TypeScript, and React on Azure, turning complex healthcare staffing and operational workflows into reliable, maintainable software.",
+                "Collaborate with product and operations stakeholders to identify process friction, design solutions, and deliver production changes that reduce manual work.",
+                "Contribute to system design, API development, database changes, and Azure DevOps pipelines while maintaining code quality and test coverage.",
+                "Apply PMP-honed planning and communication skills to keep delivery predictable across cross-functional teams."
+            ],
         },
         {
             id: "exp-0",
@@ -84,7 +89,6 @@ export const user: IUserData = {
                 "Increased testing coverage for proprietary applications in Django and Flask.",
             ],
         },
-
         {
             id: "exp-2",
             CompanyName: "CodeFellows",
@@ -93,8 +97,7 @@ export const user: IUserData = {
             Tenure: "July 2021- February 2022",
             BulletPoints: [
                 "Developed full stack applications from MERN to Django and Next with Postgres. Introduced to TDD with Pytest.",
-                "Pair and mob programmed full stack applications for projects. Examples are below.",
-                "",
+                "Pair and mob programmed full stack applications for projects.",
             ],
         },
         {
@@ -106,7 +109,6 @@ export const user: IUserData = {
             BulletPoints: [
                 "Designed excel application to manage changes to scope, cost, and documentation. This application was applied to monitor a successful $2M HDD pipe installation project resulting in equipment, labor, and subcontractor costs 20% below estimated margins.",
                 "Mentored and trained aspiring project leaders in project management processes, cost estimation, and blueprint reading.",
-                // "TBA",
             ],
         },
         {
@@ -117,8 +119,6 @@ export const user: IUserData = {
             Tenure: "December 2006 - December 2017",
             BulletPoints: [
                 "Led 35 personnel for an aviation company of 8 Apache helicopters, mentored and monitored training on: tactical and office operations, flight instruction, and safety.",
-                // "TBA",
-                // "TBA"
             ],
         },
     ],
@@ -127,7 +127,7 @@ export const user: IUserData = {
             id: "feat-1",
             title: "Personal Fintech App",
             description:
-                "A personal application to help individuals determine portfolio allocations.",
+                "A personal full-stack application that helps users determine portfolio allocations by turning financial goals and risk preferences into clear, actionable recommendations. Built with Flask, React TypeScript, and Tailwind to practice clean API design, state management, and a focused user workflow.",
             toolList: ["Flask", "React TS", "Tailwind"],
             urlList: [
                 {
@@ -157,7 +157,7 @@ export const user: IUserData = {
             id: "sub-0",
             title: "Stick Figure Adventure",
             description:
-                "Designed full stack retro text-based adventure game. It includes Django, React.js, and TailwindCSS. Pair and mob programmed with three others and deployed with Docker Container and to Vercel.",
+                "Full-stack retro text-based adventure game built with Django, React, and Tailwind. Pair- and mob-programmed with three teammates; containerized with Docker and deployed to Vercel. Focused on clean game state, API design, and collaborative delivery.",
             toolList: ["Django", "Next.js", "Tailwind", "VS Code"],
             urlList: [
                 {
@@ -177,7 +177,7 @@ export const user: IUserData = {
             id: "sub-1",
             title: "Speed Typing App",
             description:
-                "Typing test app demonstrating the speed of a python serverless function.",
+                "Typing test application that measures user speed and accuracy while demonstrating the latency of a Python serverless function. Built to explore serverless performance and a simple, responsive front-end interaction.",
             toolList: ["Serverless Function", "React", "VS Code"],
             urlList: [
                 {
@@ -202,7 +202,7 @@ export const user: IUserData = {
             id: "sub-2",
             title: "Can of Books",
             description:
-                "Reading list application. Simple application utilizing CRUD and MongoDB.  ",
+                "Reading list application with full CRUD operations, user authentication via Auth0, and MongoDB persistence. A straightforward full-stack project focused on clean data modeling and basic API design.",
             toolList: ["React", "Node.js", "Auth0", "MongoDB", "VS Code"],
             urlList: [
                 {
@@ -240,12 +240,6 @@ export const user: IUserData = {
                 name: "LinkedIn",
                 url: "https://www.linkedin.com/in/christopher-reichert/",
                 icon: faLinkedin,
-            },
-            {
-                id: "ci-03",
-                name: "X",
-                url: "https://twitter.com/_chrisreichert_",
-                icon: faXTwitter,
             }
         ],
     },
