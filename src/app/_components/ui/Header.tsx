@@ -1,25 +1,21 @@
 import React from "react";
-import {INavigation} from "@/app/_models/navigation";
 import {IUserData} from "@/app/_models/user";
 import NavBar from "./NavBar";
+import {getEnabledNavigation} from "@/app/_utilities/siteSections";
+import {siteConfig} from "@/site.config";
 
 interface IHeaderProps {
     profileMain: IUserData;
 }
 
 export const Header: React.FC<IHeaderProps> = ({profileMain}) => {
-    const navigations: INavigation[] = [
-        {label: "About", path: "/AboutMe"},
-        {label: "Experience", path: "/Experience"},
-        {label: "Projects", path: "/Projects"},
-        {label: "Contact", path: "/Contact"},
-    ];
+    const navigations = getEnabledNavigation();
 
     return (
-        <header className="flex flex-row w-full">
+        <header className="w-full border-b border-border/30 bg-page text-primary">
             <NavBar
                 navigations={navigations}
-                logo={profileMain.profile.logo}
+                logo={profileMain.profile.logo ?? siteConfig.site.logo}
                 showThemeChange={true}
             />
         </header>
