@@ -1,26 +1,27 @@
 import React from "react";
 import ButtonGeneric from "@/app/_components/common/buttons/ButtonGeneric";
+import {siteConfig} from "@/site.config";
+import {getSectionPath, isSectionEnabled} from "@/app/_utilities/siteSections";
 
-interface IActionButtonContainerProps {
-}
+export const ActionButtonContainer: React.FC = () => {
+    const projectsPath = getSectionPath("projects");
+    const showProjects = isSectionEnabled("projects") && Boolean(projectsPath);
 
-export const ActionButtonContainer: React.FC<IActionButtonContainerProps> = ({}) => {
-    const styles = {
-        container: `my-6`
-    }
     return (
-        <div className={`${styles.container} `}>
+        <div className="flex flex-col sm:flex-row flex-wrap gap-3 my-6">
+            {showProjects && projectsPath && (
+                <ButtonGeneric
+                    text={siteConfig.copy.viewProjects}
+                    url={projectsPath}
+                    isPrimary={true}
+                    download={false}
+                />
+            )}
             <ButtonGeneric
-                text={"View Projects ->"}
-                url={"/Projects"}
-                isPrimary={true}
-                download={false}
-            />
-            <ButtonGeneric
-                text={"Download Resume"}
-                url={"/Resume.pdf"}
-                isPrimary={false}
-                download={`Resume.pdf`}
+                text={siteConfig.copy.downloadResume}
+                url={siteConfig.resume.path}
+                isPrimary={!showProjects}
+                download={siteConfig.resume.downloadName}
             />
         </div>
     );

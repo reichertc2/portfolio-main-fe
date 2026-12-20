@@ -1,13 +1,11 @@
 import {faGithub, faLinkedin} from "@fortawesome/free-brands-svg-icons";
-import {faXTwitter} from '@fortawesome/free-brands-svg-icons'
-import logoImage from "../public/logo_basic.png";
 import speedPic01 from "../public/speed.png";
 import booksPic01 from "../public/books.png";
-import pursuitPic01 from "../public/coders-pursuit-ss.png";
 import profileImage from '../public/profile.jpeg'
 import stickPic01 from '../public/stick2.png'
 import confinPic01 from '../public/consapp.jpg'
 import {IUserData} from "@/app/_models/user";
+import {siteConfig} from "@/site.config";
 
 
 export const user: IUserData = {
@@ -21,10 +19,8 @@ export const user: IUserData = {
             notOpen: false
         },
         profileURL: "https://github.com/reichertc2/portfolio-main-fe",
-        logo: {
-            image: logoImage,
-            alt: "CR Logo",
-        },
+        // The logo lives in src/site.config.ts.
+        logo: siteConfig.site.logo,
     },
     aboutMe: {
         elevator: [

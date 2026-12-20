@@ -1,0 +1,103 @@
+/**
+ * Site-wide settings a buyer can edit.
+ *
+ * Which file holds what:
+ * - src/site.config.ts (this file): site name, logo, resume file, navigation,
+ *   section on/off switches, UI copy and button labels, contact form endpoint,
+ *   and the SEO and analytics placeholders.
+ * - data/user.ts: the person's content (profile, bio, jobs, projects, contact details).
+ * - .env.local: secrets such as NEXT_PUBLIC_CONTACT_FORM_EMAIL_KEY. Never put keys in this file.
+ */
+import logoImage from "../public/logo_basic.png";
+import type { ISiteConfig } from "@/app/_models/siteConfig";
+
+export const siteConfig: ISiteConfig = {
+    site: {
+        name: "Portfolio Landing Page",
+        // Public address of the deployed site, used for canonical, Open Graph,
+        // sitemap and robots URLs. Replace the example with the real domain.
+        url: "https://example.com",
+        logo: {
+            image: logoImage,
+            alt: "CR Logo",
+        },
+    },
+
+    resume: {
+        path: "/Resume.pdf",
+        downloadName: "Resume.pdf",
+    },
+
+    // One entry per nav link. An entry is hidden when its section is switched off.
+    navigation: [
+        {label: "About", path: "/AboutMe", section: "about"},
+        {label: "Experience", path: "/Experience", section: "experience"},
+        {label: "Projects", path: "/Projects", section: "projects"},
+        {label: "Contact", path: "/Contact", section: "contact"},
+    ],
+
+    // Set a section to false to hide its nav item, its home-page links, and to
+    // make its route return the not-found page.
+    sections: {
+        about: true,
+        experience: true,
+        projects: true,
+        articles: true,
+        contact: true,
+    },
+
+    copy: {
+        downloadResume: "Download Resume",
+        viewProjects: "View Projects ->",
+        letsTalk: "Let's Talk",
+        contactButton: "Contact",
+        contactFormNotConfigured: "The contact form isn't set up yet. Email me at {email}.",
+        contactFormSuccess: "Thank you! Your message has been sent successfully.",
+        contactFormFailure: "Failed to send message. Please try again later.",
+        contactFormValidation: {
+            nameRequired: "Name is required",
+            nameTooShort: "Name must be at least 2 characters",
+            emailRequired: "Email is required",
+            emailInvalid: "Invalid email address",
+            messageRequired: "Message is required",
+            messageTooShort: "Message must be at least 10 characters",
+        },
+        contactFormLabels: {
+            formAriaLabel: "Contact form",
+            instructions: "Complete the form below to send a message. All fields are required.",
+            name: "Name",
+            email: "Email",
+            message: "Message",
+            submit: "Send Message",
+            submitting: "Sending...",
+        },
+        languages: "Languages",
+        tools: "Tools",
+        availability: {
+            openFullTime: "Open to full time work.",
+            openContract: "Open to contract work.",
+            closed: "Not available for work.",
+        },
+    },
+
+    // The access key is read from NEXT_PUBLIC_CONTACT_FORM_EMAIL_KEY, not from here.
+    contactForm: {
+        endpoint: "https://api.web3forms.com/submit",
+    },
+
+    // Search and social metadata. Pages add their own title in front of seo.title.
+    seo: {
+        title: "Portfolio Landing Page",
+        description: "A portfolio site with pages for an introduction, work experience, projects, articles, and contact.",
+        // Optional: path or URL of a custom social preview image. Leave empty to use the generated card.
+        ogImage: "",
+    },
+
+    // Placeholder for the analytics ticket.
+    analytics: {
+        provider: "",
+        id: "",
+    },
+};
+
+export default siteConfig;

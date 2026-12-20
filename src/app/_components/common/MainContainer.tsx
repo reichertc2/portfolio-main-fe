@@ -6,13 +6,14 @@ interface IMainContainerProps {
 
 export const MainContainer: React.FC<IMainContainerProps> = ({children}) => {
     const styles = {
-        container: `m-auto w-5/6`,
+        container: "flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8",
     };
 
     return (
-        <>
-            <main className={styles.container}>{children}</main>
-        </>
+        // tabIndex={-1} lets the "Skip to main content" link move keyboard focus here.
+        <main id="main-content" tabIndex={-1} className={`${styles.container} focus:outline-none`}>
+            {children}
+        </main>
     );
 };
 

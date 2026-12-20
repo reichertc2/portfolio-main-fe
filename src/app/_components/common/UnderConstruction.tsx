@@ -1,15 +1,11 @@
 import React from "react";
 
-interface IUnderConstructionProps {}
-
-export const UnderConstruction: React.FC<IUnderConstructionProps> = () => {
-  return (
-    <>
-      <h1 className="dark:text-text-dark">
-        Under Construction. Come Back Soon!!
-      </h1>
-    </>
-  );
+export const UnderConstruction: React.FC = () => {
+    return (
+        <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-primary">
+            Under Construction. Come Back Soon!!
+        </h1>
+    );
 };
 
 export default UnderConstruction;
