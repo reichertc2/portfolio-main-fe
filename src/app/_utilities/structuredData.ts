@@ -1,7 +1,7 @@
 import {siteConfig} from "@/site.config";
 import type {ISiteConfig} from "@/app/_models/siteConfig";
 import type {IUserData} from "@/app/_models/user";
-import {user} from "../../../data/user";
+import {user} from "@/content";
 import {getDefaultDescription, getSiteUrl} from "./metadata";
 
 type JsonLdNode = Record<string, unknown>;
@@ -26,7 +26,7 @@ export const getPersonLinks = (profile: IUserData): string[] => {
     return [...new Set(candidates.map(clean).filter(isHttpUrl))];
 };
 
-/** Builds the WebSite + Person JSON-LD graph from site.config.ts and data/user.ts, leaving out empty values. */
+/** Builds the WebSite + Person JSON-LD graph from site.config.ts and src/content/, leaving out empty values. */
 export const buildStructuredData = (config: ISiteConfig = siteConfig, profile: IUserData = user): JsonLdNode => {
     const siteUrl = getSiteUrl(config.site.url);
     const name = clean(profile.profile.name);

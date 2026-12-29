@@ -10,7 +10,7 @@ import ProjectAdjacentNav from "./ProjectAdjacentNav";
 const fullProject: IProjectInfo = {
     id: "p1",
     slug: "fintech-app",
-    title: "Personal Fintech App",
+    title: "Sample Case Study",
     description: "Portfolio allocation tool.",
     toolList: ["Flask", "React TS"],
     urlList: [],
@@ -51,7 +51,7 @@ describe("ProjectCaseStudy", () => {
     it("Given_AProject_When_Rendered_Then_ExactlyOneH1DisplaysTheProjectTitle", () => {
         render(<ProjectCaseStudy project={fullProject} previous={null} next={null}/>);
 
-        expect(screen.getByRole("heading", {level: 1, name: "Personal Fintech App"})).toBeInTheDocument();
+        expect(screen.getByRole("heading", {level: 1, name: "Sample Case Study"})).toBeInTheDocument();
     });
 
     it("Given_AProjectWithTools_When_Rendered_Then_StackPillsAreDisplayed", () => {

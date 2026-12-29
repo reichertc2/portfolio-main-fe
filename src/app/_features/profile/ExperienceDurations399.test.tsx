@@ -14,7 +14,7 @@ const job = (overrides: Partial<IJobInfo>): IJobInfo => ({
     CompanyName: "Alpha Co",
     Position: "Engineer",
     CompanyURL: "https://alpha.example",
-    Tenure: "December 2024 - Present",
+    Tenure: "December 2023 - Present",
     BulletPoints: ["Did work"],
     ...overrides,
 });
@@ -43,7 +43,7 @@ describe("Experience Present durations after hydration", () => {
         const server = document.createElement("div");
         server.innerHTML = html;
 
-        expect(server.querySelector("p.tabular-nums")).toHaveTextContent(/^December 2024 - Present · 2 yrs 1 mo$/);
+        expect(server.querySelector("p.tabular-nums")).toHaveTextContent(/^December 2023 - Present · 3 yrs 1 mo$/);
     });
 
     it("Given_APresentRoleAndALaterBrowserDate_When_RenderedInTheBrowser_Then_TheDurationUsesTheBrowserDate", () => {
@@ -51,7 +51,7 @@ describe("Experience Present durations after hydration", () => {
 
         render(<Experience jobExperience={[job({})]}/>);
 
-        expect(tenureLine()).toHaveTextContent(/^December 2024 - Present · 3 yrs 7 mos$/);
+        expect(tenureLine()).toHaveTextContent(/^December 2023 - Present · 4 yrs 7 mos$/);
     });
 
     const hydrateOnLaterDate = async () => {
@@ -79,15 +79,15 @@ describe("Experience Present durations after hydration", () => {
     it("Given_AStaleServerDuration_When_HydratedOnALaterDate_Then_TheDurationUpdatesToTheBrowserDate", async () => {
         const container = await hydrateOnLaterDate();
 
-        expect(container.querySelector("p.tabular-nums")).toHaveTextContent(/^December 2024 - Present · 3 yrs 7 mos$/);
+        expect(container.querySelector("p.tabular-nums")).toHaveTextContent(/^December 2023 - Present · 4 yrs 7 mos$/);
     });
 
     it("Given_AClosedRangeRole_When_RenderedOnALaterDate_Then_TheDurationIsUnchanged", () => {
         jest.setSystemTime(LATER);
 
-        render(<Experience jobExperience={[job({Tenure: "August 2022 - November 2024"})]}/>);
+        render(<Experience jobExperience={[job({Tenure: "August 2021 - November 2023"})]}/>);
 
-        expect(tenureLine()).toHaveTextContent(/^August 2022 - November 2024 · 2 yrs 4 mos$/);
+        expect(tenureLine()).toHaveTextContent(/^August 2021 - November 2023 · 2 yrs 4 mos$/);
     });
 
     it("Given_AnExplicitDurationOnAPresentRole_When_RenderedOnALaterDate_Then_TheOverrideIsKept", () => {
@@ -95,7 +95,7 @@ describe("Experience Present durations after hydration", () => {
 
         render(<Experience jobExperience={[job({duration: "3 yrs"})]}/>);
 
-        expect(tenureLine()).toHaveTextContent(/^December 2024 - Present · 3 yrs$/);
+        expect(tenureLine()).toHaveTextContent(/^December 2023 - Present · 3 yrs$/);
     });
 });
 

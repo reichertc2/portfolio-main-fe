@@ -1,9 +1,11 @@
 import AxeBuilder from "@axe-core/playwright";
 import {expect, Page, test} from "@playwright/test";
+import {allProjects, escapeRegExp, projectPath} from "./content";
 
 const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
-const FIRST_PROJECT_PATH = "/Projects/personal-fintech-app";
-const SECOND_PROJECT_PATH = "/Projects/stick-figure-adventure";
+const [firstProject, secondProject] = allProjects;
+const FIRST_PROJECT_PATH = projectPath(firstProject.slug);
+const SECOND_PROJECT_PATH = projectPath(secondProject.slug);
 const COLOR_SCHEMES = ["light", "dark"] as const;
 const VIEWPORTS = [
     {width: 320, height: 720},
@@ -25,7 +27,7 @@ test.describe("Project case-study detail pages", () => {
     test("Navigating from /Projects via Read case study opens the detail page with 200, one h1, metadata, and nav", async ({page}) => {
         await page.goto("/Projects", {waitUntil: "networkidle"});
 
-        const caseStudyLink = page.getByRole("link", {name: /Read case study for Personal Fintech App/i});
+        const caseStudyLink = page.getByRole("link", {name: new RegExp("Read case study for " + escapeRegExp(firstProject.title), "i")});
         await expect(caseStudyLink).toHaveAttribute("href", FIRST_PROJECT_PATH);
 
         await caseStudyLink.click();
@@ -35,12 +37,12 @@ test.describe("Project case-study detail pages", () => {
         expect(response?.status()).toBe(200);
 
         await expect(page.locator("h1")).toHaveCount(1);
-        await expect(page.getByRole("heading", {level: 1, name: "Personal Fintech App"})).toBeVisible();
+        await expect(page.getByRole("heading", {level: 1, name: firstProject.title})).toBeVisible();
 
         const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
         const ogUrl = await page.locator('meta[property="og:url"]').getAttribute("content");
-        expect(canonical).toMatch(/\/Projects\/personal-fintech-app$/);
-        expect(ogUrl).toMatch(/\/Projects\/personal-fintech-app$/);
+        expect(canonical).toMatch(new RegExp(escapeRegExp(FIRST_PROJECT_PATH) + "$"));
+        expect(ogUrl).toMatch(new RegExp(escapeRegExp(FIRST_PROJECT_PATH) + "$"));
 
         const backLink = page.getByRole("link", {name: "← Back to Projects"});
         await expect(backLink).toHaveAttribute("href", "/Projects");
@@ -50,7 +52,7 @@ test.describe("Project case-study detail pages", () => {
 
         await nextLink.click();
         await page.waitForURL(`**${SECOND_PROJECT_PATH}`);
-        await expect(page.getByRole("heading", {level: 1, name: "Stick Figure Adventure"})).toBeVisible();
+        await expect(page.getByRole("heading", {level: 1, name: secondProject.title})).toBeVisible();
         await expect(page.getByRole("link", {name: /← Previous/})).toHaveAttribute("href", FIRST_PROJECT_PATH);
     });
 

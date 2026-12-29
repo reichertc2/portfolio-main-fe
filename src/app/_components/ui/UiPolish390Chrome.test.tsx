@@ -66,7 +66,7 @@ describe("Header brand (#390)", () => {
     });
 
     it("Given_TheSiteConfig_When_Read_Then_TheSiteNameIsUnchanged", () => {
-        expect(siteConfig.site.name).toBe("Portfolio Landing Page");
+        expect(siteConfig.site.name).toBe("Alex Sample");
     });
 });
 
@@ -92,8 +92,8 @@ describe("Footer row (#390)", () => {
     });
 
     it("Given_TheCopyrightText_When_Rendered_Then_ItUsesSmallerTextOnNarrowScreens", () => {
-        render(<CopyrightText text="Chris Reichert"/>);
+        render(<CopyrightText text="Alex Sample"/>);
 
-        expect(screen.getByText(/Chris Reichert/)).toHaveClass("text-xs", "sm:text-sm");
+        expect(screen.getByText(/Alex Sample/)).toHaveClass("text-xs", "sm:text-sm");
     });
 });

@@ -1,7 +1,14 @@
 import {expect, test} from "@playwright/test";
+import {allProjects, findProject, projectPath, site, user} from "./content";
+import {personaAssets} from "../src/content/assets";
 
-const SAMPLE_AUTHORS = ["Jordan Alvarez", "Priya Nair", "Marcus Bennett"];
-const PROFILE_URL = "https://github.com/reichertc2";
+const SAMPLE_AUTHORS = (user.testimonials ?? []).map((testimonial) => testimonial.author);
+const PROFILE_URL = user.profile.profileURL;
+const featured = user.projects[0];
+// A project card without external links, and one with repository links, picked from the content.
+const projectWithoutLinks = findProject((project) => project.urlList.length === 0 && project !== featured);
+const projectWithLinks = findProject((project) => project.urlList.length > 0);
+const projectsWithoutLinks = allProjects.filter((project) => project.urlList.length === 0).slice(0, 2);
 
 test.describe("Content cleanup (#401) testimonials", () => {
     test("the home page does not render the Testimonials section", async ({page}) => {
@@ -26,36 +33,36 @@ test.describe("Content cleanup (#401) testimonials", () => {
 });
 
 test.describe("Content cleanup (#401) project code links", () => {
-    test("the featured Personal Fintech App has no link to the bare GitHub profile", async ({page}) => {
+    test("the featured project has no link to the bare GitHub profile", async ({page}) => {
         await page.goto("/Projects", {waitUntil: "networkidle"});
 
         await expect(page.locator('main a[href="' + PROFILE_URL + '"]')).toHaveCount(0);
     });
 
-    test("the featured Personal Fintech App still links to its case study", async ({page}) => {
+    test("the featured project still links to its case study", async ({page}) => {
         await page.goto("/Projects", {waitUntil: "networkidle"});
 
-        await expect(page.getByRole("link", {name: "Read case study for Personal Fintech App"})).toHaveAttribute(
+        await expect(page.getByRole("link", {name: "Read case study for " + featured.title})).toHaveAttribute(
             "href",
-            "/Projects/personal-fintech-app",
+            projectPath(featured.slug),
         );
     });
 
-    test("the Stick Figure Adventure card has no Code link", async ({page}) => {
+    test("a project card without external links has no Code link", async ({page}) => {
         await page.goto("/Projects", {waitUntil: "networkidle"});
-        const card = page.locator("article").filter({has: page.getByRole("heading", {name: "Stick Figure Adventure"})});
+        const card = page.locator("article").filter({has: page.getByRole("heading", {name: projectWithoutLinks.title})});
 
         await expect(card.locator('a[target="_blank"]')).toHaveCount(0);
     });
 
-    test("the Stick Figure Adventure card still shows its case study and details controls", async ({page}) => {
+    test("a project card without external links still shows its case study and details controls", async ({page}) => {
         await page.goto("/Projects", {waitUntil: "networkidle"});
-        const card = page.locator("article").filter({has: page.getByRole("heading", {name: "Stick Figure Adventure"})});
+        const card = page.locator("article").filter({has: page.getByRole("heading", {name: projectWithoutLinks.title})});
 
-        await expect(card.getByRole("link", {name: "Read case study for Stick Figure Adventure"})).toBeVisible();
+        await expect(card.getByRole("link", {name: "Read case study for " + projectWithoutLinks.title})).toBeVisible();
     });
 
-    for (const slug of ["personal-fintech-app", "stick-figure-adventure"]) {
+    for (const slug of projectsWithoutLinks.map((project) => project.slug)) {
         test("the " + slug + " case study has no View Code link", async ({page}) => {
             await page.goto("/Projects/" + slug, {waitUntil: "networkidle"});
 
@@ -69,20 +76,18 @@ test.describe("Content cleanup (#401) project code links", () => {
         });
     }
 
-    test("the Speed Typing App card keeps its repository links", async ({page}) => {
+    test("a project card with repository links keeps them", async ({page}) => {
         await page.goto("/Projects", {waitUntil: "networkidle"});
 
-        await expect(page.locator('main a[href="https://github.com/940s/speed_typing"]')).not.toHaveCount(0);
+        await expect(page.locator('main a[href="' + projectWithLinks.urlList[0].url + '"]')).not.toHaveCount(0);
     });
 });
 
 test.describe("Content cleanup (#401) copy", () => {
-    test("the Contact brief has no extra 'for'", async ({page}) => {
+    test("the Contact brief shows the configured contact brief", async ({page}) => {
         await page.goto("/Contact", {waitUntil: "networkidle"});
 
-        await expect(
-            page.getByText("For collaborators, recruiters, and anyone with a serious project or question."),
-        ).toBeVisible();
+        await expect(page.getByText(user.contactInfo.contactBrief)).toBeVisible();
     });
 
     test("the Contact brief does not contain the old 'and for anyone' wording", async ({page}) => {
@@ -91,12 +96,22 @@ test.describe("Content cleanup (#401) copy", () => {
         await expect(page.getByText("and for anyone")).toHaveCount(0);
     });
 
-    test("the CodeFellows Experience entry uses the spaced dash date format", async ({page}) => {
-        await page.goto("/Experience", {waitUntil: "networkidle"});
-        await page.getByRole("tab", {name: /CodeFellows/}).click();
+    for (const [index, job] of user.jobs.entries()) {
+        test("the " + job.CompanyName + " Experience entry shows its tenure from the content", async ({page}) => {
+            await page.goto("/Experience", {waitUntil: "networkidle"});
+            await page.getByRole("tab").nth(index).click();
 
-        await expect(page.getByRole("tabpanel").getByText("July 2021 - February 2022")).toBeVisible();
-    });
+            await expect(page.getByRole("tabpanel").getByText(job.Tenure)).toBeVisible();
+        });
+
+        test("the " + job.CompanyName + " Experience entry uses the spaced dash date format", async ({page}) => {
+            await page.goto("/Experience", {waitUntil: "networkidle"});
+            await page.getByRole("tab").nth(index).click();
+            const tenure = await page.getByRole("tabpanel").locator("p.tabular-nums").first().textContent();
+
+            expect(tenure ?? "").toMatch(/^[^\n]*\S - \S/);
+        });
+    }
 });
 
 test.describe("Content cleanup (#401) trailing slashes", () => {
@@ -105,10 +120,10 @@ test.describe("Content cleanup (#401) trailing slashes", () => {
         {from: "/experience/", to: "/Experience"},
         {from: "/projects/", to: "/Projects"},
         {from: "/contact/", to: "/Contact"},
-        {from: "/projects/can-of-books/", to: "/Projects/can-of-books"},
+        {from: "/projects/" + allProjects[allProjects.length - 1].slug + "/", to: projectPath(allProjects[allProjects.length - 1].slug)},
         {from: "/AboutMe/", to: "/AboutMe"},
         {from: "/Experience/", to: "/Experience"},
-        {from: "/Projects/personal-fintech-app/", to: "/Projects/personal-fintech-app"},
+        {from: projectPath(allProjects[0].slug) + "/", to: projectPath(allProjects[0].slug)},
         {from: "/does-not-exist/", to: "/does-not-exist"},
     ] as const;
 
@@ -140,9 +155,47 @@ test.describe("Content cleanup (#401) trailing slashes", () => {
         expect(response.status()).toBe(200);
     });
 
-    test("static assets are still served", async ({request}) => {
-        const response = await request.get("/Resume.pdf");
+    test("the configured resume file is served", async ({request}) => {
+        const response = await request.get(site.resumePath);
 
         expect(response.status()).toBe(200);
     });
+
+    test("the legacy resume link answers with a permanent redirect", async ({request}) => {
+        const response = await request.get("/Resume.pdf", {maxRedirects: 0});
+
+        expect(response.status()).toBe(308);
+    });
+
+    test("the legacy resume link redirects to the configured resume file", async ({request}) => {
+        const response = await request.get("/Resume.pdf", {maxRedirects: 0});
+
+        expect(new URL(response.headers()["location"], "http://127.0.0.1").pathname).toBe(site.resumePath);
+    });
+});
+
+test.describe("Legacy persona asset links (#412)", () => {
+    // The old root URL is the file name at the root (the file name at the site root).
+    const legacyRootUrl = (currentPath: string) => "/" + currentPath.split("/").pop();
+    const legacyAssets = [personaAssets.profile, site.logoPath].map((to) => ({from: legacyRootUrl(to), to}));
+
+    for (const asset of legacyAssets) {
+        test(asset.from + " answers with a permanent redirect", async ({request}) => {
+            const response = await request.get(asset.from, {maxRedirects: 0});
+
+            expect(response.status()).toBe(308);
+        });
+
+        test(asset.from + " redirects to " + asset.to, async ({request}) => {
+            const response = await request.get(asset.from, {maxRedirects: 0});
+
+            expect(new URL(response.headers()["location"], "http://127.0.0.1").pathname).toBe(asset.to);
+        });
+
+        test("the redirect target of " + asset.from + " is served", async ({request}) => {
+            const response = await request.get(asset.to);
+
+            expect(response.status()).toBe(200);
+        });
+    }
 });

@@ -1,5 +1,5 @@
 import ProfileMain from "@/app/_features/profile/ProfileMain";
-import {user} from "../../data/user";
+import {user} from "@/content";
 import {buildHomeMetadata} from "@/app/_utilities/metadata";
 
 export const metadata = buildHomeMetadata();

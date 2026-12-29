@@ -6,20 +6,20 @@ import type {ITestimonial} from "@/app/_models/user";
 const sampleTestimonials: ITestimonial[] = [
     {
         quote: "Delivered a complex migration ahead of schedule with zero regressions.",
-        author: "Jordan Alvarez",
+        author: "Jamie Rivers",
         role: "Engineering Manager",
-        company: "Northstar Logistics",
+        company: "Sample Logistics",
     },
     {
         quote: "Sharp architectural instincts and thorough code reviews.",
-        author: "Priya Nair",
+        author: "Morgan Reed",
         role: "Principal Architect",
     },
     {
         quote: "Clear, dependable partner across product and engineering.",
-        author: "Marcus Bennett",
+        author: "Casey Quinn",
         role: "Product Director",
-        company: "Redline Commerce",
+        company: "Sample Commerce",
     },
 ];
 
@@ -45,13 +45,13 @@ describe("Testimonials", () => {
     it("Given_PopulatedTestimonials_When_Rendered_Then_RendersFigcaptionWithAuthor", () => {
         const {container} = render(<Testimonials testimonials={[sampleTestimonials[0]]} enabled={true}/>);
 
-        expect(container.querySelector("figure figcaption")).toHaveTextContent("Jordan Alvarez");
+        expect(container.querySelector("figure figcaption")).toHaveTextContent("Jamie Rivers");
     });
 
     it("Given_AuthorWithCompany_When_Rendered_Then_DisplaysRoleMiddleDotCompany", () => {
         render(<Testimonials testimonials={[sampleTestimonials[0]]} enabled={true}/>);
 
-        expect(screen.getByText("Engineering Manager · Northstar Logistics")).toBeInTheDocument();
+        expect(screen.getByText("Engineering Manager · Sample Logistics")).toBeInTheDocument();
     });
 
     it("Given_AuthorWithoutCompany_When_Rendered_Then_DisplaysRoleOnlyWithoutSeparator", () => {
@@ -63,7 +63,7 @@ describe("Testimonials", () => {
     it("Given_AuthorWithoutAvatar_When_Rendered_Then_DisplaysInitialsMonogramFallback", () => {
         render(<Testimonials testimonials={[sampleTestimonials[0]]} enabled={true}/>);
 
-        expect(screen.getByText("JA")).toBeInTheDocument();
+        expect(screen.getByText("JR")).toBeInTheDocument();
     });
 
     it("Given_AuthorWithAvatar_When_Rendered_Then_DisplaysAvatarImage", () => {
@@ -73,7 +73,7 @@ describe("Testimonials", () => {
         };
         render(<Testimonials testimonials={[withAvatar]} enabled={true}/>);
 
-        expect(screen.getByRole("img", {name: "Jordan Alvarez"})).toBeInTheDocument();
+        expect(screen.getByRole("img", {name: "Jamie Rivers"})).toBeInTheDocument();
     });
 
     it("Given_OneTestimonial_When_Rendered_Then_AppliesSingleColumnMaxWidthGrid", () => {

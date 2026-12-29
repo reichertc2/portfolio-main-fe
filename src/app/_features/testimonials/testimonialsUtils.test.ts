@@ -7,7 +7,7 @@ import {
 
 describe("getAuthorInitials", () => {
     it("Given_FullName_When_Computed_Then_ReturnsFirstAndLastInitials", () => {
-        expect(getAuthorInitials("Jordan Alvarez")).toBe("JA");
+        expect(getAuthorInitials("Jamie Rivers")).toBe("JR");
     });
 
     it("Given_ThreePartName_When_Computed_Then_ReturnsFirstAndLastInitials", () => {
@@ -25,8 +25,8 @@ describe("getAuthorInitials", () => {
 
 describe("formatAuthorMeta", () => {
     it("Given_RoleAndCompany_When_Formatted_Then_JoinsWithMiddleDot", () => {
-        expect(formatAuthorMeta("Engineering Manager", "Northstar Logistics")).toBe(
-            "Engineering Manager · Northstar Logistics",
+        expect(formatAuthorMeta("Engineering Manager", "Sample Logistics")).toBe(
+            "Engineering Manager · Sample Logistics",
         );
     });
 
@@ -72,7 +72,7 @@ describe("filterValidTestimonials", () => {
 
     it("Given_MixedValidAndBlankEntries_When_Filtered_Then_KeepsOnlyCompleteEntries", () => {
         const result = filterValidTestimonials([
-            {quote: "Great work.", author: "Jordan Alvarez", role: "Manager"},
+            {quote: "Great work.", author: "Jamie Rivers", role: "Manager"},
             {quote: "   ", author: "No Quote", role: "Manager"},
             {quote: "Missing author.", author: "   ", role: "Director"},
         ]);

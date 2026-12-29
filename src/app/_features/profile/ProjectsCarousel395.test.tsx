@@ -286,14 +286,14 @@ describe("Labeled project links", () => {
     });
 
     it("Given_AFrontendRepoLink_When_TheShortTextIsRead_Then_ItIsFrontend", () => {
-        const fe = github("github2", "https://github.com/940s/speed_typing_fe");
+        const fe = github("github2", "https://github.example/sample-dev/sample-app-fe");
 
-        expect(getProjectLinkShortText(fe, [github("github1", "https://github.com/940s/speed_typing"), fe])).toBe("Frontend");
+        expect(getProjectLinkShortText(fe, [github("github1", "https://github.example/sample-dev/sample-app"), fe])).toBe("Frontend");
     });
 
     it("Given_ABackendRepoBesideAFrontendRepo_When_TheShortTextIsRead_Then_ItIsBackend", () => {
-        const be = github("github1", "https://github.com/940s/speed_typing");
-        const fe = github("github2", "https://github.com/940s/speed_typing_fe");
+        const be = github("github1", "https://github.example/sample-dev/sample-app");
+        const fe = github("github2", "https://github.example/sample-dev/sample-app-fe");
 
         expect(getProjectLinkShortText(be, [be, fe])).toBe("Backend");
     });

@@ -4,7 +4,7 @@ import React, {useRef, useState} from "react";
 import {useFormik} from "formik";
 import * as Yup from "yup";
 import {siteConfig} from "@/site.config";
-import {user} from "../../../../../../data/user";
+import {user} from "@/content";
 
 interface ContactFormData {
     name: string;

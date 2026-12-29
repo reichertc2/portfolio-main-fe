@@ -3,7 +3,7 @@ import {render, screen} from "@testing-library/react";
 import AboutMe from "./AboutMe";
 import {siteConfig} from "@/site.config";
 import type {IAboutMe} from "@/app/_models/user";
-import {user} from "../../../../data/user";
+import {user} from "@/content";
 
 jest.mock("@/site.config", () => {
     const {siteConfig: actual} = jest.requireActual("@/site.config");

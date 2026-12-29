@@ -1,6 +1,6 @@
 import {siteConfig} from "@/site.config";
 import type {IUserData} from "@/app/_models/user";
-import {user} from "../../../data/user";
+import {user} from "@/content";
 import {buildStructuredData, getPersonLinks, serializeJsonLd} from "./structuredData";
 
 type Graph = {"@graph": Record<string, unknown>[]};
@@ -71,14 +71,14 @@ describe("buildStructuredData", () => {
     });
 
     it("Given_TheProfile_When_Built_Then_ThePersonSameAsListsOnlyProfileLinks", () => {
-        expect(graph()[1].sameAs).toEqual([
-            "https://github.com/reichertc2",
-            "https://www.linkedin.com/in/christopher-reichert/",
-        ]);
+        const expected = [user.profile.profileURL, ...user.contactInfo.socials.map((social) => social.url)]
+            .filter((url, index, all) => url.trim() !== "" && all.indexOf(url) === index);
+
+        expect(graph()[1].sameAs).toEqual(expected);
     });
 
     it("Given_TheProfile_When_Built_Then_ThePersonSameAsHasNoRepositoryUrl", () => {
-        expect(graph()[1].sameAs).not.toContain("https://github.com/reichertc2/portfolio-main-fe");
+        expect(graph()[1].sameAs).not.toContain(user.profile.profileURL.replace(/\/+$/, "") + "/portfolio-main-fe");
     });
 
     it("Given_NoProfileLinks_When_Built_Then_ThePersonHasNoSameAs", () => {

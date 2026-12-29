@@ -2,7 +2,7 @@ import React from "react";
 import {act, fireEvent, render, screen} from "@testing-library/react";
 import ContactForm from "./ContactForm";
 import {siteConfig} from "@/site.config";
-import {user} from "../../../../../../data/user";
+import {user} from "@/content";
 
 jest.mock("@/site.config", () => {
     const {siteConfig: actual} = jest.requireActual("@/site.config");

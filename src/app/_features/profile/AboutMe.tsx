@@ -9,7 +9,7 @@ import AboutSkills from "./AboutMe/Standard/AboutSkills";
 import AboutActions from "./AboutMe/Standard/AboutActions";
 import {resolveAboutSubtitle} from "./AboutMe/aboutContent";
 import {siteConfig} from "@/site.config";
-import {user} from "../../../../data/user";
+import {user} from "@/content";
 
 interface IAboutMeProps {
     aboutMe: IAboutMe;

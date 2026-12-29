@@ -6,7 +6,8 @@ import AvailabilityStatusContainer from "@/app/_features/profile/Headline/Standa
 import ActionButtonContainer from "@/app/_features/profile/Headline/Standard/ActionButtonContainer";
 import FeaturedProject from "@/app/_features/profile/FeaturedProject/FeaturedProject";
 import HeroAsidePanel from "@/app/_features/profile/Headline/Standard/HeroAsidePanel";
-import {heroAside, resolveHeroAside, type HeroAside} from "@/app/_features/profile/Headline/heroAside";
+import {resolveHeroAside, type HeroAside} from "@/app/_features/profile/Headline/heroAside";
+import {heroAside} from "@/content";
 import {isSectionEnabled} from "@/app/_utilities/siteSections";
 
 interface IHeadlineProps {

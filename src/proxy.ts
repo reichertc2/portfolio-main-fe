@@ -27,7 +27,7 @@ export const getSectionForPath = (pathname: string): SectionId | undefined => {
 /**
  * The canonical route for an exactly lowercase alias (optional trailing slash), or undefined when the
  * path is already canonical or uses any other casing. The match is case-sensitive on purpose:
- * next.config.js redirects are matched case-insensitively on Vercel's edge, which sent every canonical
+ * next.config.ts redirects are matched case-insensitively on Vercel's edge, which sent every canonical
  * route to itself in a loop (#400).
  */
 export const getCanonicalRedirectPath = (pathname: string): string | undefined => {
@@ -70,7 +70,7 @@ export const stripTrailingSlashes = (pathname: string): string => {
  * trailing slash. A lowercase alias goes straight to its canonical route ("/aboutme/" -> "/AboutMe");
  * any other path only loses its trailing slash ("/AboutMe/" -> "/AboutMe").
  *
- * next.config.js sets skipTrailingSlashRedirect, so Next.js no longer strips trailing slashes before
+ * next.config.ts sets skipTrailingSlashRedirect, so Next.js no longer strips trailing slashes before
  * the proxy runs. Without that, "/aboutme/" took two hops: "/aboutme/" -> "/aboutme" -> "/AboutMe".
  */
 export const getTrailingSlashRedirectPath = (pathname: string): string | undefined => {

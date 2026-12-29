@@ -1,4 +1,5 @@
-import {siteConfig} from "@/site.config";
+// Validates the real settings file, so it imports it directly instead of the Jest fixture.
+import {siteConfig} from "./site.config";
 
 describe("siteConfig", () => {
     const requiredSections = ["about", "articles", "contact", "experience", "projects", "styleGuide"];
@@ -48,8 +49,20 @@ describe("siteConfig", () => {
         ]);
     });
 
-    it("Given_DefaultConfig_When_Read_Then_ResumePathIsTheCurrentResumeFile", () => {
-        expect(siteConfig.resume).toEqual({path: "/Resume.pdf", downloadName: "Resume.pdf"});
+    it("Given_DefaultConfig_When_Read_Then_ResumePathIsARootRelativePdfUnderPublic", () => {
+        expect(siteConfig.resume.path).toMatch(/^\/[\w./-]+\.pdf$/);
+    });
+
+    it("Given_DefaultConfig_When_Read_Then_ResumeDownloadNameIsAPdfFileName", () => {
+        expect(siteConfig.resume.downloadName).toMatch(/^[^/\\]+\.pdf$/);
+    });
+
+    it("Given_DefaultConfig_When_Read_Then_TheSiteNameIsNotBlank", () => {
+        expect(siteConfig.site.name.trim()).not.toBe("");
+    });
+
+    it("Given_DefaultConfig_When_Read_Then_TheLogoPathIsRootRelative", () => {
+        expect(siteConfig.site.logo.image).toEqual(expect.stringMatching(/^\//));
     });
 
     it("Given_DefaultConfig_When_Read_Then_ContactEndpointIsTheCurrentProvider", () => {
@@ -95,14 +108,14 @@ describe("siteConfig site URL override", () => {
 
     const loadSiteUrl = async (): Promise<string> => {
         jest.resetModules();
-        const {siteConfig: freshConfig} = await import("@/site.config");
+        const {siteConfig: freshConfig} = await import("./site.config");
         return freshConfig.site.url;
     };
 
-    it("Given_NoSiteUrlEnv_When_ConfigLoaded_Then_TheUrlIsTheExampleDomain", async () => {
+    it("Given_NoSiteUrlEnv_When_ConfigLoaded_Then_TheUrlIsAnAbsoluteHttpsUrl", async () => {
         delete process.env.NEXT_PUBLIC_SITE_URL;
 
-        expect(await loadSiteUrl()).toBe("https://example.com");
+        expect(await loadSiteUrl()).toMatch(/^https:\/\/[^\s/]+/);
     });
 
     it("Given_ASiteUrlEnv_When_ConfigLoaded_Then_TheUrlIsTheEnvValue", async () => {
@@ -111,10 +124,12 @@ describe("siteConfig site URL override", () => {
         expect(await loadSiteUrl()).toBe("https://portfolio.example.test");
     });
 
-    it("Given_ABlankSiteUrlEnv_When_ConfigLoaded_Then_TheUrlFallsBackToTheExampleDomain", async () => {
+    it("Given_ABlankSiteUrlEnv_When_ConfigLoaded_Then_TheUrlFallsBackToTheConfiguredUrl", async () => {
+        delete process.env.NEXT_PUBLIC_SITE_URL;
+        const configuredUrl = await loadSiteUrl();
         process.env.NEXT_PUBLIC_SITE_URL = "   ";
 
-        expect(await loadSiteUrl()).toBe("https://example.com");
+        expect(await loadSiteUrl()).toBe(configuredUrl);
     });
 
     it("Given_DefaultConfig_When_Read_Then_TestimonialsAreOffUntilThereAreRealQuotes", () => {

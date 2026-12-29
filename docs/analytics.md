@@ -58,7 +58,7 @@ These checks stop a mistyped or unsafe value from loading an unexpected script.
 
 ## Content Security Policy (CSP)
 
-The template does not set a `Content-Security-Policy` header today (`next.config.js` and `src/proxy.ts` add none), so nothing blocks the analytics scripts.
+The template does not set a `Content-Security-Policy` header today (`next.config.ts` and `src/proxy.ts` add none), so nothing blocks the analytics scripts.
 
 If you add a CSP, allow the analytics hosts or the scripts will be blocked silently. Add the host to `script-src` (where the script loads from) and to `connect-src` (where the script sends page views). Keep `'self'` and any other sources you already allow.
 

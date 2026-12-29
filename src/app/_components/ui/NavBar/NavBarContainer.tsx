@@ -4,6 +4,9 @@ import Link from "next/link";
 import {IImageData} from "@/app/_models/user";
 import {siteConfig} from "@/site.config";
 
+/** Intrinsic size passed to next/image; the displayed size comes from the CSS classes. */
+const LOGO_INTRINSIC_SIZE = 32;
+
 interface INavBarContainerProps {
     logo?: IImageData;
     children: React.ReactNode;
@@ -28,6 +31,8 @@ export const NavBarContainer: React.FC<INavBarContainerProps> = ({
                             className="w-9 h-9 sm:w-11 sm:h-11 object-contain shrink-0"
                             src={resolvedLogo.image}
                             alt=""
+                            width={LOGO_INTRINSIC_SIZE}
+                            height={LOGO_INTRINSIC_SIZE}
                             sizes="44px"
                         />
                     )}

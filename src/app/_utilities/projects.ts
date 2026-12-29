@@ -1,4 +1,4 @@
-import {user} from "../../../data/user";
+import {user} from "@/content";
 import type {IProjectCaseStudyLink, IProjectInfo, IUserData} from "@/app/_models/user";
 import type {IPageSeo} from "@/app/_utilities/metadata";
 

@@ -3,6 +3,9 @@ import Image from "next/image";
 import MainContainer from "@/app/_components/common/MainContainer";
 import {siteConfig} from "@/site.config";
 
+/** Intrinsic size passed to next/image; the displayed size comes from the CSS classes. */
+const LOGO_INTRINSIC_SIZE = 32;
+
 interface IStatusPageProps {
     children: React.ReactNode;
 }
@@ -16,6 +19,8 @@ export const StatusPage: React.FC<IStatusPageProps> = ({children}) => {
                     className="w-20 h-20 mb-3 object-contain"
                     src={siteConfig.site.logo.image}
                     alt={siteConfig.site.logo.alt}
+                    width={LOGO_INTRINSIC_SIZE}
+                    height={LOGO_INTRINSIC_SIZE}
                     sizes="80px"
                 />
                 {children}

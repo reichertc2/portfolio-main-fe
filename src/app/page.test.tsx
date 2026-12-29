@@ -1,7 +1,7 @@
 import React from "react";
 import {render, screen} from "@testing-library/react";
 import Home from "./page";
-import {user} from "../../data/user";
+import {user} from "@/content";
 
 describe("Home page", () => {
     it("Given_TheUserData_When_Rendered_Then_TheProfileNameIsThePageHeading", () => {

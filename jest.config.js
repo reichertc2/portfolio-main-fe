@@ -6,6 +6,9 @@ module.exports = {
     testPathIgnorePatterns: ["/node_modules/", "<rootDir>/e2e/"],
     setupFilesAfterEnv: ["<rootDir>/src/setupTests.ts"],
     moduleNameMapper: {
+        // Unit tests use neutral fixtures instead of the real persona and settings (#412).
+        "^@/content$": "<rootDir>/test/fixtures/persona.ts",
+        "^@/site\.config$": "<rootDir>/test/fixtures/siteConfig.ts",
         "^@/(.*)$": "<rootDir>/src/$1",
         "\\.(png|jpe?g|gif|svg)$": "<rootDir>/__mocks__/imageStub.js",
     },

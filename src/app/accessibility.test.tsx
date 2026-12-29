@@ -15,7 +15,7 @@ import Home from "@/app/page";
 import NotFound from "@/app/not-found";
 import ErrorPage from "@/app/error";
 import {siteConfig} from "@/site.config";
-import {user} from "../../data/user";
+import {user} from "@/content";
 import {faGithub, faLinkedin} from "@fortawesome/free-brands-svg-icons";
 import type {IProjectInfo, ISocialInfo, IUrl} from "@/app/_models/user";
 
@@ -81,15 +81,15 @@ describe("Accessible names", () => {
     });
 
     it("Given_AProjectWithOneSourceLink_When_TheFeaturedLinksAreRendered_Then_TheLinkNamesTheProjectSource", () => {
-        render(<ProjectInfoLinks urlList={[githubLink("github")]} projectTitle="Fintech App"/>);
+        render(<ProjectInfoLinks urlList={[githubLink("github")]} projectTitle="Sample App"/>);
 
-        expect(screen.getByRole("link", {name: "View Fintech App source code on GitHub"})).toBeInTheDocument();
+        expect(screen.getByRole("link", {name: "View Sample App source code on GitHub"})).toBeInTheDocument();
     });
 
     it("Given_AProjectWithTwoSourceLinks_When_TheTileLinksAreRendered_Then_TheSecondLinkIsNumbered", () => {
-        render(<ProjectTileInfo project={project("Can of Books", [githubLink("github1"), githubLink("github2")])}/>);
+        render(<ProjectTileInfo project={project("Sample Books", [githubLink("github1"), githubLink("github2")])}/>);
 
-        expect(screen.getByRole("link", {name: "Code: View Can of Books source code on GitHub (2) (opens in a new tab)"})).toBeInTheDocument();
+        expect(screen.getByRole("link", {name: "Code: View Sample Books source code on GitHub (2) (opens in a new tab)"})).toBeInTheDocument();
     });
 
     it("Given_AProjectWithALiveDemoLink_When_TheTileLinksAreRendered_Then_TheLinkNamesTheLiveDemo", () => {

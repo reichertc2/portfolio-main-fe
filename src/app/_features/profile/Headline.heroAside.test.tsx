@@ -23,7 +23,7 @@ const glance: HeroAside = {
     ],
 };
 
-const portrait: HeroAside = {kind: "portrait", image: "/profile.jpeg", alt: "Portrait of Jane Doe"};
+const portrait: HeroAside = {kind: "portrait", image: "/persona/fixture-profile.png", alt: "Portrait of Jane Doe"};
 
 describe("Headline hero right half", () => {
     it("Given_NoAsideConfigured_When_Rendered_Then_NoGlanceCardIsShown", () => {
@@ -89,7 +89,7 @@ describe("Headline hero right half", () => {
     });
 
     it("Given_APortraitWithABlankAlt_When_Rendered_Then_ThePortraitIsOmitted", () => {
-        render(<Headline headLine={profile} featuredProject={projects} aside={{kind: "portrait", image: "/profile.jpeg", alt: "  "}}/>);
+        render(<Headline headLine={profile} featuredProject={projects} aside={{kind: "portrait", image: "/persona/fixture-profile.png", alt: "  "}}/>);
 
         expect(screen.queryByRole("img")).not.toBeInTheDocument();
     });

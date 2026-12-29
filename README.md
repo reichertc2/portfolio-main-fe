@@ -61,7 +61,7 @@ Optionally set `NEXT_PUBLIC_SITE_URL` to override `site.url` from `src/site.conf
 
 ## Site settings
 
-Site-wide settings live in `src/site.config.ts`. The person's content (profile, bio, jobs, projects and contact details) stays in `data/user.ts`.
+Site-wide settings live in `src/site.config.ts`. The person's content (profile, bio, jobs, projects and contact details) lives in `src/content/`. See [Customize](#customize).
 
 | Setting | What it controls |
 |---|---|
@@ -80,7 +80,7 @@ Never put keys or other secrets in `src/site.config.ts`.
 
 ## Lowercase URLs
 
-The proxy in `src/proxy.ts` redirects the lowercase paths `/aboutme`, `/experience`, `/projects`, `/projects/:slug`, `/contact`, `/articles` and `/styleguide` to the canonical PascalCase routes with a permanent HTTP 308 redirect, keeping the query string. `next.config.js` sets `skipTrailingSlashRedirect: true`, so the proxy also handles trailing slashes: a lowercase alias with a trailing slash (for example `/aboutme/`) goes straight to `/AboutMe` in one 308, and any other path with a trailing slash (for example `/AboutMe/`) drops the slash in one 308. The proxy compares the path exactly, so the canonical routes are never redirected. These redirects are not configured in `next.config.js`, because Vercel's edge matches `next.config.js` redirect sources case-insensitively and would send each canonical route to itself in a loop. Paths in any other casing (for example `/ABOUTME`) return the not-found page.
+The proxy in `src/proxy.ts` redirects the lowercase paths `/aboutme`, `/experience`, `/projects`, `/projects/:slug`, `/contact`, `/articles` and `/styleguide` to the canonical PascalCase routes with a permanent HTTP 308 redirect, keeping the query string. `next.config.ts` sets `skipTrailingSlashRedirect: true`, so the proxy also handles trailing slashes: a lowercase alias with a trailing slash (for example `/aboutme/`) goes straight to `/AboutMe` in one 308, and any other path with a trailing slash (for example `/AboutMe/`) drops the slash in one 308. The proxy compares the path exactly, so the canonical routes are never redirected. These redirects are not configured in `next.config.ts`, because Vercel's edge matches `next.config.ts` redirect sources case-insensitively and would send each canonical route to itself in a loop. Paths in any other casing (for example `/ABOUTME`) return the not-found page.
 
 Paths with repeated slashes (for example `/AboutMe//` or `/aboutme//`) are redirected by Next.js itself, and by Vercel's CDN, with a 308 to the path with single slashes before the proxy runs. A trailing `//` therefore becomes a single trailing slash first (`/AboutMe//` to `/AboutMe/`), and the proxy then removes that slash (`/AboutMe`), so these paths take two hops. The proxy would collapse them in one 308 if it received them, but no app-level setting lets it run first (#405).
 
@@ -88,17 +88,32 @@ Paths with repeated slashes (for example `/AboutMe//` or `/aboutme//`) are redir
 
 - The root layout exports site-wide metadata built by `src/app/_utilities/metadata.ts` from `site.name`, `site.url` and `seo` in `src/site.config.ts`.
 - Each page sets its own title and description in its `page.tsx` (see `pageSeo` in `src/app/_utilities/metadata.ts`). Page titles follow the pattern `Page | seo.title`.
-- The root layout also renders JSON-LD (`WebSite` and `Person`) built from `src/site.config.ts` and `data/user.ts`.
+- The root layout also renders JSON-LD (`WebSite` and `Person`) built from `src/site.config.ts` and `src/content/`.
 - `src/app/icon.svg` and `src/app/apple-icon.png` are neutral placeholder icons. Replace them to use your own.
+
+## Customize
+
+To change the persona, edit only these files and the persona asset folder:
+
+| File | What to change |
+|---|---|
+| `src/site.config.ts` | Site name, site URL, logo, resume path and download name, navigation, section switches, UI copy, contact form endpoint, SEO and analytics. |
+| `src/content/persona.ts` | Name, headline, availability, public profile URL, About text, skills and portrait, contact email, social links, and the optional home hero aside (`heroAside`). |
+| `src/content/experience.ts` | Jobs on the Experience page. |
+| `src/content/projects.ts` | Featured projects and other projects, including case studies and image paths. |
+| `src/content/testimonials.ts` | Testimonials (shown when `testimonials.enabled` is true in `src/site.config.ts`). |
+| `public/persona/` | Persona images, the logo (`logo_mark.svg`) and the resume (`Resume.pdf`). |
+
+You do not need to edit `src/content/index.ts` (it only re-exports the files above) or `src/content/assets.ts` (image paths; change it only to point at renamed image files). Pages, components and tests read the persona from these files, so changing them does not require changes anywhere else. The old `/Resume.pdf` link redirects permanently to `resume.path` in `src/site.config.ts`. Secrets such as the contact form key go in `.env.local`, never in these files.
 
 ## Content customization
 
-- `data/user.ts`: name, headline, about text, skills, jobs, projects, contact email and social links.
+- `src/content/persona.ts`: name, headline, about text, skills, contact email and social links. Jobs, projects and testimonials are in the other `src/content/` files.
 - About page (optional): `aboutMe.positioning`, `aboutMe.leadLine`, `aboutMe.highlights` (value/label cards), `aboutMe.focusAreas` (title/description cards), `aboutMe.frameworks` and `aboutMe.cloudDevOps` (extra skill groups). Any of these left out or empty is omitted from the page, with no empty frame. The subtitle under "About" comes from `aboutMe.positioning` when set, otherwise from `copy.aboutSubtitle` in `src/site.config.ts`.
-- Experience page (optional): each job in `data/user.ts` can set `logo` (a 32px company badge; otherwise a monogram of the company initials is shown), `duration` (overrides the duration calculated from `Tenure`), `impact` (a highlighted callout) and `stack` (role-specific tags). Durations are calculated for clean closed ranges such as `August 2022 - November 2024` and for `Present` roles at build time for the first render, then recalculated in the browser with the current date after the page loads; inconsistent ranges such as `February - August 2022` show the dates only. `copy.experienceSummary` in `src/site.config.ts` adds an optional one-line summary under the "Experience" heading, and `copy.previousRole`, `copy.nextRole` and `copy.impact` set the panel labels. Any optional field left out or empty is omitted.
+- Experience page (optional): each job in `src/content/experience.ts` can set `logo` (a 32px company badge; otherwise a monogram of the company initials is shown), `duration` (overrides the duration calculated from `Tenure`), `impact` (a highlighted callout) and `stack` (role-specific tags). Durations are calculated for clean closed ranges such as `August 2022 - November 2024` and for `Present` roles at build time for the first render, then recalculated in the browser with the current date after the page loads; inconsistent ranges such as `February - August 2022` show the dates only. `copy.experienceSummary` in `src/site.config.ts` adds an optional one-line summary under the "Experience" heading, and `copy.previousRole`, `copy.nextRole` and `copy.impact` set the panel labels. Any optional field left out or empty is omitted.
 - Project screenshots: use 16:10 images (the carousel frame is `aspect-[16/10]`) and give each slide unique, descriptive alt text. Screenshots are optional; a project with no images shows a clean fallback instead of a broken image.
-- Home hero (optional): `heroAside` in `src/app/_features/profile/Headline/heroAside.ts` can show an "At a glance" card (`kind: "glance"` with label/value rows) or a 4:5 portrait (`kind: "portrait"`) in the right half of the desktop hero. It is unset by default, which keeps the hero a single full-width column.
-- `public/`: images used by the content, the logo (`logo_mark.svg`) and the resume (`Resume.pdf`). Replace a file with one of the same name, or change the import in `data/user.ts` or the path in `src/site.config.ts`.
+- Home hero (optional): `heroAside` in `src/content/persona.ts` can show an "At a glance" card (`kind: "glance"` with label/value rows) or a 4:5 portrait (`kind: "portrait"`) in the right half of the desktop hero. It is unset by default, which keeps the hero a single full-width column.
+- `public/persona/`: images used by the content, the logo (`logo_mark.svg`) and the resume (`Resume.pdf`). Replace a file with one of the same name, or change its path in `src/content/assets.ts` or `src/site.config.ts`.
 
 ## Theme customization
 
@@ -124,8 +139,8 @@ Other hosts work with the defaults: run `npm run build`, then `npm run start`, w
 ## Project structure
 
 ```
-data/user.ts            Person's content
-public/                 Images and Resume.pdf
+src/content/            Person's content (persona, experience, projects, testimonials)
+public/persona/         Persona images, logo and Resume.pdf
 src/site.config.ts      Site-wide settings
 src/app/
   layout.tsx            Root layout: theme, header and footer

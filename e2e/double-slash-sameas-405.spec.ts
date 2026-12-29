@@ -1,6 +1,8 @@
 import {expect, test} from "@playwright/test";
+import {expectedSameAs, user} from "./content";
 
-const REPO_URL = "https://github.com/reichertc2/portfolio-main-fe";
+// A repository URL under the profile URL must never be listed as a profile link.
+const REPO_URL = user.profile.profileURL.replace(/\/+$/, "") + "/portfolio-main-fe";
 
 test.describe("Structured data sameAs (#405)", () => {
     const readSameAs = async (page: import("@playwright/test").Page): Promise<string[]> => {
@@ -16,10 +18,7 @@ test.describe("Structured data sameAs (#405)", () => {
     });
 
     test("the Person JSON-LD sameAs lists the GitHub and LinkedIn profiles", async ({page}) => {
-        expect(await readSameAs(page)).toEqual([
-            "https://github.com/reichertc2",
-            "https://www.linkedin.com/in/christopher-reichert/",
-        ]);
+        expect(await readSameAs(page)).toEqual(expectedSameAs());
     });
 });
 

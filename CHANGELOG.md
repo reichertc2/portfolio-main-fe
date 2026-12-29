@@ -11,7 +11,7 @@ Initial commercial template release.
 
 ### Added
 
-- **Single-file configuration and content:** Buyer-editable site settings in `src/site.config.ts` and personal portfolio content in `data/user.ts`, including per-section enable/disable switches.
+- **Single-file configuration and content:** Buyer-editable site settings in `src/site.config.ts` and personal portfolio content in `src/content/`, including per-section enable/disable switches.
 - **Tokenized light and dark themes:** CSS custom property theme tokens in `src/app/_styles/theme.css` with system-aware light/dark switching and zero hardcoded component colors.
 - **SEO, Open Graph, sitemap, and JSON-LD:** Canonical metadata, generated Open Graph and Twitter preview cards (`opengraph-image.tsx`, `twitter-image.tsx`), dynamic `/sitemap.xml`, `/robots.txt`, and structured `Person` / `WebSite` JSON-LD.
 - **Contact form with Web3Forms:** Accessible Formik + Yup contact form with environment-based `NEXT_PUBLIC_CONTACT_FORM_EMAIL_KEY` configuration and graceful fallback when unconfigured (`docs/contact-form.md`).

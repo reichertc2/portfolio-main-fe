@@ -53,9 +53,9 @@ export const formatMonthCount = (totalMonths: number): string | null => {
 };
 
 /**
- * Calculates a tenure's duration from a clean closed range ("August 2022 - November 2024").
+ * Calculates a tenure's duration from a clean closed range ("March 2019 - June 2021").
  * Both the start and end months count. Returns null for open ranges ("Present") and for
- * inconsistent strings such as "February - August 2022" or "July 2021- February 2022".
+ * inconsistent strings such as "February - August 2018" or "July 2018- February 2019".
  */
 export const calculateClosedRangeDuration = (tenure: string): string | null => {
     const match = CLOSED_RANGE.exec(tenure.trim());
@@ -71,7 +71,7 @@ export const calculateClosedRangeDuration = (tenure: string): string | null => {
 };
 
 /**
- * Calculates the duration of an open range ("December 2024 - Present") against an injected
+ * Calculates the duration of an open range ("March 2020 - Present") against an injected
  * clock, counting the current month. Returns null for anything that is not an open range.
  */
 export const calculateOpenRangeDuration = (tenure: string, now: Date): string | null => {
@@ -114,7 +114,7 @@ export const resolveDurations = (
 ): Record<string, string | null> =>
     Object.fromEntries(jobs.map((job) => [job.id, resolveJobDuration(job, now)]));
 
-/** Returns up to two uppercase initials for a company monogram ("Medical Solutions" -> "MS", "CodeFellows" -> "CF"). */
+/** Returns up to two uppercase initials for a company monogram ("Example Systems" -> "ES", "Code Camp" -> "CC"). */
 export const getCompanyInitials = (companyName: string): string => {
     const words = companyName
         .trim()

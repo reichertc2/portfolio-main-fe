@@ -28,7 +28,7 @@ jest.mock("next/navigation", () => ({
     },
 }));
 
-jest.mock("../../../data/user", () => ({
+jest.mock("@/content", () => ({
     user: {contactInfo: {}, jobs: [], projects: [], subprojects: []},
 }));
 

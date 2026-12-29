@@ -8,7 +8,7 @@ import Analytics from "./_components/common/Analytics";
 import {buildRootMetadata} from "./_utilities/metadata";
 import {resolveSiteLang} from "./_utilities/siteLang";
 import {siteConfig} from "@/site.config";
-import {user} from "../../data/user";
+import {user} from "@/content";
 
 const inter = Inter({subsets: ["latin"], variable: "--font-inter"});
 

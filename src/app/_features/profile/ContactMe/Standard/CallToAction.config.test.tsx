@@ -34,13 +34,13 @@ describe("CallToActionContainer config", () => {
     it("Given_DefaultConfig_When_Rendered_Then_ResumeLinkUsesConfigPath", () => {
         render(<CallToActionContainer contactInfo={contactInfo}/>);
 
-        expect(screen.getByText("Download Resume")).toHaveAttribute("href", "/Resume.pdf");
+        expect(screen.getByText("Download Resume")).toHaveAttribute("href", siteConfig.resume.path);
     });
 
     it("Given_DefaultConfig_When_Rendered_Then_ResumeLinkUsesConfigDownloadName", () => {
         render(<CallToActionContainer contactInfo={contactInfo}/>);
 
-        expect(screen.getByText("Download Resume")).toHaveAttribute("download", "Resume.pdf");
+        expect(screen.getByText("Download Resume")).toHaveAttribute("download", siteConfig.resume.downloadName);
     });
 
     it("Given_CustomResumePath_When_Rendered_Then_ResumeLinkUsesIt", () => {

@@ -5,7 +5,7 @@ import type {IProfile} from "@/app/_models/user";
 
 const profile = (overrides: Partial<IProfile> = {}): IProfile =>
     ({
-        name: "Chris Reichert",
+        name: "Alex Sample",
         headline: "Software Developer",
         quickDescription: "C# / TypeScript",
         ...overrides,
@@ -15,7 +15,7 @@ describe("PersonaContainer", () => {
     it("Given_Profile_When_Rendered_Then_DisplaysNameAsHeading", () => {
         render(<PersonaContainer persona={profile()}/>);
 
-        expect(screen.getByRole("heading", {level: 1, name: "Chris Reichert"})).toBeInTheDocument();
+        expect(screen.getByRole("heading", {level: 1, name: "Alex Sample"})).toBeInTheDocument();
     });
 
     it("Given_QuickDescription_When_Rendered_Then_AppendsWithEmDash", () => {

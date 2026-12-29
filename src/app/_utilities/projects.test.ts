@@ -1,6 +1,6 @@
 import {faGithub} from "@fortawesome/free-brands-svg-icons";
 import {faGlobe} from "@fortawesome/free-solid-svg-icons";
-import {user} from "../../../data/user";
+import {user} from "@/content";
 import type {IProjectInfo, IUserData} from "@/app/_models/user";
 import {
     getAdjacentProjects,
@@ -76,7 +76,7 @@ describe("projects utilities", () => {
     });
 
     it("Given_ASlug_When_GetProjectPathIsCalled_Then_ItBuildsTheProjectsRoute", () => {
-        expect(getProjectPath("personal-fintech-app")).toBe("/Projects/personal-fintech-app");
+        expect(getProjectPath("sample-project")).toBe("/Projects/sample-project");
     });
 
     it("Given_AProject_When_GetProjectSeoIsCalled_Then_ItUsesTheProjectTitleDescriptionAndPath", () => {

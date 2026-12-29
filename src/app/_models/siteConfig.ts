@@ -11,7 +11,8 @@ export interface ISiteNavItem {
 }
 
 export interface ISiteLogo {
-    image: StaticImageData;
+    /** A static import or a path under public/. */
+    image: StaticImageData | string;
     alt: string;
 }
 

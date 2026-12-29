@@ -44,7 +44,7 @@ describe("formatMonthCount", () => {
 
 describe("calculateClosedRangeDuration", () => {
     it("Given_AClosedRangeOfSixMonths_When_Calculated_Then_ReturnsSixMonths", () => {
-        expect(calculateClosedRangeDuration("February 2022 - July 2022")).toBe("6 mos");
+        expect(calculateClosedRangeDuration("February 2020 - July 2020")).toBe("6 mos");
     });
 
     it("Given_AClosedRangeOfTwoYears_When_Calculated_Then_ReturnsTwoYears", () => {
@@ -52,7 +52,7 @@ describe("calculateClosedRangeDuration", () => {
     });
 
     it("Given_AClosedRangeOfSixteenMonths_When_Calculated_Then_ReturnsOneYearFourMonths", () => {
-        expect(calculateClosedRangeDuration("August 2022 - November 2023")).toBe("1 yr 4 mos");
+        expect(calculateClosedRangeDuration("August 2021 - November 2022")).toBe("1 yr 4 mos");
     });
 
     it("Given_AbbreviatedMonthNames_When_Calculated_Then_ReturnsTheDuration", () => {
@@ -60,15 +60,15 @@ describe("calculateClosedRangeDuration", () => {
     });
 
     it("Given_ARangeMissingTheStartYear_When_Calculated_Then_ReturnsNull", () => {
-        expect(calculateClosedRangeDuration("February - August 2022")).toBeNull();
+        expect(calculateClosedRangeDuration("February - August 2021")).toBeNull();
     });
 
     it("Given_ARangeWithInconsistentDashSpacing_When_Calculated_Then_ReturnsNull", () => {
-        expect(calculateClosedRangeDuration("July 2021- February 2022")).toBeNull();
+        expect(calculateClosedRangeDuration("July 2018- February 2019")).toBeNull();
     });
 
     it("Given_AnOpenPresentRange_When_Calculated_Then_ReturnsNull", () => {
-        expect(calculateClosedRangeDuration("December 2024 - Present")).toBeNull();
+        expect(calculateClosedRangeDuration("December 2023 - Present")).toBeNull();
     });
 
     it("Given_AnUnknownMonthName_When_Calculated_Then_ReturnsNull", () => {
@@ -94,11 +94,11 @@ describe("calculateOpenRangeDuration", () => {
     });
 
     it("Given_APresentRangeSpanningYears_When_Calculated_Then_ReturnsYearsAndMonths", () => {
-        expect(calculateOpenRangeDuration("December 2024 - Present", NOW)).toBe("2 yrs 1 mo");
+        expect(calculateOpenRangeDuration("December 2023 - Present", NOW)).toBe("3 yrs 1 mo");
     });
 
     it("Given_AClosedRange_When_CalculatedAsOpen_Then_ReturnsNull", () => {
-        expect(calculateOpenRangeDuration("August 2022 - November 2024", NOW)).toBeNull();
+        expect(calculateOpenRangeDuration("August 2021 - November 2023", NOW)).toBeNull();
     });
 
     it("Given_AnUnknownStartMonth_When_CalculatedAsOpen_Then_ReturnsNull", () => {
@@ -106,7 +106,7 @@ describe("calculateOpenRangeDuration", () => {
     });
 
     it("Given_AnInvalidClock_When_CalculatedAsOpen_Then_ReturnsNull", () => {
-        expect(calculateOpenRangeDuration("December 2024 - Present", new Date(Number.NaN))).toBeNull();
+        expect(calculateOpenRangeDuration("December 2023 - Present", new Date(Number.NaN))).toBeNull();
     });
 
     it("Given_APresentStartAfterTheClock_When_CalculatedAsOpen_Then_ReturnsNull", () => {
@@ -116,19 +116,19 @@ describe("calculateOpenRangeDuration", () => {
 
 describe("resolveJobDuration", () => {
     it("Given_AnExplicitDuration_When_Resolved_Then_TheOverrideWins", () => {
-        expect(resolveJobDuration({Tenure: "August 2022 - November 2024", duration: " 2 yrs 3 mos "}, NOW)).toBe("2 yrs 3 mos");
+        expect(resolveJobDuration({Tenure: "August 2021 - November 2023", duration: " 2 yrs 3 mos "}, NOW)).toBe("2 yrs 3 mos");
     });
 
     it("Given_ABlankOverrideAndAClosedRange_When_Resolved_Then_TheClosedRangeIsCalculated", () => {
-        expect(resolveJobDuration({Tenure: "August 2022 - November 2024", duration: "   "}, NOW)).toBe("2 yrs 4 mos");
+        expect(resolveJobDuration({Tenure: "August 2021 - November 2023", duration: "   "}, NOW)).toBe("2 yrs 4 mos");
     });
 
     it("Given_APresentRangeWithoutOverride_When_Resolved_Then_UsesTheInjectedClock", () => {
-        expect(resolveJobDuration({Tenure: "December 2024 - Present"}, NOW)).toBe("2 yrs 1 mo");
+        expect(resolveJobDuration({Tenure: "December 2023 - Present"}, NOW)).toBe("3 yrs 1 mo");
     });
 
     it("Given_AnUnparseableTenure_When_Resolved_Then_ReturnsNull", () => {
-        expect(resolveJobDuration({Tenure: "February - August 2022"}, NOW)).toBeNull();
+        expect(resolveJobDuration({Tenure: "February - August 2021"}, NOW)).toBeNull();
     });
 
     it("Given_AMissingTenure_When_Resolved_Then_ReturnsNull", () => {
@@ -138,20 +138,20 @@ describe("resolveJobDuration", () => {
     it("Given_APresentRangeAndNoClock_When_Resolved_Then_UsesTheCurrentDate", () => {
         jest.useFakeTimers().setSystemTime(NOW);
 
-        const result = resolveJobDuration({Tenure: "December 2024 - Present"});
+        const result = resolveJobDuration({Tenure: "December 2023 - Present"});
         jest.useRealTimers();
 
-        expect(result).toBe("2 yrs 1 mo");
+        expect(result).toBe("3 yrs 1 mo");
     });
 });
 
 describe("getCompanyInitials", () => {
     it.each([
-        ["Medical Solutions", "MS"],
-        ["Unite Digital", "UD"],
-        ["CodeFellows", "CF"],
-        ["Divurgent", "DI"],
-        ["US FUSION & Specialty Construction", "UF"],
+        ["Example Systems", "ES"],
+        ["Sample Cloud", "SC"],
+        ["Code Camp", "CC"],
+        ["Delta Health", "DH"],
+        ["Union & Sample Construction", "US"],
         ["   ", "?"],
     ])("Given_TheCompany_%s_When_InitialsAreDerived_Then_Returns_%s", (company, expected) => {
         expect(getCompanyInitials(company)).toBe(expected);

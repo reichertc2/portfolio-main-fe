@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import {expect, test} from "@playwright/test";
+import {allProjects, projectPath} from "./content";
 
 const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
 const SCHEMES = ["light", "dark"] as const;
@@ -16,7 +17,7 @@ const LOWERCASE_REDIRECTS = [
     {from: "/aboutme", to: "/AboutMe"},
     {from: "/experience", to: "/Experience"},
     {from: "/projects", to: "/Projects"},
-    {from: "/projects/personal-fintech-app", to: "/Projects/personal-fintech-app"},
+    {from: "/projects/" + allProjects[0].slug, to: projectPath(allProjects[0].slug)},
     {from: "/contact", to: "/Contact"},
     {from: "/styleguide", to: "/StyleGuide"},
 ] as const;
@@ -58,7 +59,7 @@ test.describe("Live-site polish (#396) lowercase redirects", () => {
         expect(response.status()).toBe(404);
     });
 
-    for (const canonical of ["/AboutMe", "/Experience", "/Projects", "/Projects/personal-fintech-app", "/Contact"]) {
+    for (const canonical of ["/AboutMe", "/Experience", "/Projects", projectPath(allProjects[0].slug), "/Contact"]) {
         test(`${canonical} is not redirected`, async ({request}) => {
             const response = await request.get(canonical, {maxRedirects: 0});
 
@@ -117,7 +118,7 @@ test.describe("Live-site polish (#396) lowercase redirects", () => {
         expect([response.status(), new URL(response.url()).pathname]).toEqual([200, "/AboutMe"]);
     });
 
-    for (const slug of ["stick-figure-adventure", "speed-typing-app", "can-of-books"]) {
+    for (const slug of allProjects.slice(1).map((project) => project.slug)) {
         test(`/projects/${slug} answers with a single permanent redirect to /Projects/${slug}`, async ({request}) => {
             const response = await request.get(`/projects/${slug}`, {maxRedirects: 0});
 

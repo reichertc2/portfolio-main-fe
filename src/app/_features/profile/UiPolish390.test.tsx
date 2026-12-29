@@ -11,7 +11,7 @@ import TabSelectorBodySummary from "./Experience/Standard/TabSelectorBodySummary
 import TabSelectorButtons from "./Experience/Standard/TabSelectorButtons";
 import AvailabilityStatusContainer from "./Headline/Standard/AvailabilityStatusContainer";
 import PersonaContainer from "./Headline/Standard/PersonaContainer";
-import {user} from "../../../../data/user";
+import {user} from "@/content";
 import type {IJobInfo, IProfile, IProjectInfo} from "@/app/_models/user";
 
 const CARD_CLASSES = ["border-border/25", "shadow-sm", "dark:shadow-none", "dark:ring-1", "dark:ring-white/5"];
@@ -130,7 +130,7 @@ describe("AvailabilityStatusContainer pill (#390)", () => {
 
 describe("PersonaContainer subtitle (#390)", () => {
     const persona = {
-        name: "Chris Reichert",
+        name: "Alex Sample",
         headline: "Software Developer",
         quickDescription: "C# / TypeScript",
     } as IProfile;

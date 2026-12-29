@@ -1,7 +1,14 @@
 import {expect, test, type Page} from "@playwright/test";
+import {findJobIndex, isClosedRangeTenure, isPresentTenure, tenureLineText, user} from "./content";
 
 const BUILD_ERA = new Date("2026-12-15T12:00:00");
 const LATER = new Date("2028-06-15T12:00:00");
+
+// Roles picked by their tenure shape, so the checks follow the configured jobs (#412).
+const presentIndex = findJobIndex(isPresentTenure);
+const closedIndex = findJobIndex(isClosedRangeTenure);
+const presentJob = user.jobs[presentIndex];
+const closedJob = user.jobs[closedIndex];
 
 const tenureLine = (page: Page) => page.getByRole("tabpanel").locator("p.tabular-nums");
 
@@ -31,23 +38,25 @@ test.describe("Experience Present durations", () => {
     test("shows the build-time duration for a Present role when the browser date matches the build", async ({page}) => {
         await page.clock.setFixedTime(BUILD_ERA);
         await page.goto("/Experience", {waitUntil: "networkidle"});
+        await page.getByRole("tab").nth(presentIndex).click();
 
-        await expect(tenureLine(page)).toHaveText("December 2024 - Present · 2 yrs 1 mo");
+        await expect(tenureLine(page)).toHaveText(tenureLineText(presentJob, BUILD_ERA));
     });
 
     test("updates a Present role duration to the browser date without a rebuild", async ({page}) => {
         await page.clock.setFixedTime(LATER);
         await page.goto("/Experience", {waitUntil: "networkidle"});
+        await page.getByRole("tab").nth(presentIndex).click();
 
-        await expect(tenureLine(page)).toHaveText("December 2024 - Present · 3 yrs 7 mos");
+        await expect(tenureLine(page)).toHaveText(tenureLineText(presentJob, LATER));
     });
 
     test("keeps a closed-range duration unchanged on a later browser date", async ({page}) => {
         await page.clock.setFixedTime(LATER);
         await page.goto("/Experience", {waitUntil: "networkidle"});
-        await page.getByRole("tab").nth(1).click();
+        await page.getByRole("tab").nth(closedIndex).click();
 
-        await expect(tenureLine(page)).toHaveText("August 2022 - November 2024 · 2 yrs 4 mos");
+        await expect(tenureLine(page)).toHaveText(tenureLineText(closedJob, LATER));
     });
 
     test("loads a Present role on a later browser date without hydration errors", async ({page}) => {
@@ -58,7 +67,8 @@ test.describe("Experience Present durations", () => {
         page.on("pageerror", (error) => errors.push(error.message));
         await page.clock.setFixedTime(LATER);
         await page.goto("/Experience", {waitUntil: "networkidle"});
-        await expect(tenureLine(page)).toHaveText("December 2024 - Present · 3 yrs 7 mos");
+        await page.getByRole("tab").nth(presentIndex).click();
+        await expect(tenureLine(page)).toHaveText(tenureLineText(presentJob, LATER));
 
         expect(errors).toEqual([]);
     });
@@ -70,7 +80,7 @@ test.describe("Experience duration wrap separator", () => {
             await page.clock.setFixedTime(BUILD_ERA);
             await page.setViewportSize({width, height: 812});
             await page.goto("/Experience", {waitUntil: "networkidle"});
-            if (width === 375) await page.getByRole("tab").nth(1).click();
+            if (width === 375) await page.getByRole("tab").nth(closedIndex).click();
             expect(await durationPlacement(page)).toEqual({onLaterLine: true, startsLine: true});
 
             expect((await separatorState(page)).clipped).toBe(true);

@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import {expect, test, type Page} from "@playwright/test";
+import {findJobIndex, isClosedRangeTenure, tenureLineText, user} from "./content";
 
 const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
 const SCHEMES = ["light", "dark"] as const;
@@ -202,10 +203,11 @@ test.describe("Experience timeline rail (#394)", () => {
     test("shows a calculated duration for a closed range and omits it for inconsistent ranges", async ({page}) => {
         await page.goto("/Experience", {waitUntil: "networkidle"});
         const panel = page.getByRole("tabpanel");
-        await expect(panel).toContainText("December 2024 - Present");
+        await expect(panel).toContainText(user.jobs[0].Tenure);
         await expect(panel).not.toContainText(/NaN|undefined/);
-        await tabs(page).nth(1).click();
-        await expect(panel.locator("p.tabular-nums")).toHaveText("August 2022 - November 2024 · 2 yrs 4 mos");
+        const closedIndex = findJobIndex(isClosedRangeTenure);
+        await tabs(page).nth(closedIndex).click();
+        await expect(panel.locator("p.tabular-nums")).toHaveText(tenureLineText(user.jobs[closedIndex], new Date()));
     });
 
     test("omits the optional Impact callout and stack tags by default", async ({page}) => {

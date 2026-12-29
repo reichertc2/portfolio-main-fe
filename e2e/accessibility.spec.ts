@@ -57,7 +57,10 @@ test.describe("Mobile accessibility (375x812)", () => {
             await assertThemeApplied(page, scheme);
 
             await page.getByRole("button", {name: "Open navigation menu"}).click();
-            await expect(page.locator("#mobile-nav-drawer")).toBeVisible();
+            const drawer = page.locator("#mobile-nav-drawer");
+            await expect(drawer).toBeVisible();
+            // The drawer fades in over 200ms; axe run mid-fade sees blended colors and reports false contrast failures.
+            await expect(drawer).toHaveCSS("opacity", "1");
             await expectNoAxeViolations(page);
         });
     }

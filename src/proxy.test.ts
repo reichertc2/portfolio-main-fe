@@ -101,11 +101,11 @@ describe("proxy and sitemap section paths", () => {
     });
 
     it("Given_TheProxyMatcher_When_UnknownPathsAreChecked_Then_TheyAreCoveredSoTrailingSlashesAreNormalized", () => {
-        expect(["/does-not-exist/", "/AboutMe/", "/projects/can-of-books/"].every(matcherCovers)).toBe(true);
+        expect(["/does-not-exist/", "/AboutMe/", "/projects/sample-other-project/"].every(matcherCovers)).toBe(true);
     });
 
     it("Given_TheProxyMatcher_When_NextInternalsAndFilesAreChecked_Then_TheyAreSkipped", () => {
-        expect(["/_next/static/chunks/main.js", "/_next/image", "/sitemap.xml", "/robots.txt", "/Resume.pdf"].some(matcherCovers)).toBe(false);
+        expect(["/_next/static/chunks/main.js", "/_next/image", "/sitemap.xml", "/robots.txt", "/files/sample.pdf"].some(matcherCovers)).toBe(false);
     });
 });
 
@@ -115,7 +115,7 @@ describe("proxy project detail routes", () => {
     });
 
     it("Given_AProjectDetailPath_When_LookedUp_Then_TheProjectsSectionIsReturned", () => {
-        expect(getSectionForPath("/Projects/personal-fintech-app")).toBe("projects");
+        expect(getSectionForPath("/Projects/sample-project")).toBe("projects");
     });
 
     it("Given_ALowercaseProjectDetailPath_When_LookedUp_Then_TheProjectsSectionIsReturned", () => {
@@ -125,17 +125,17 @@ describe("proxy project detail routes", () => {
     it("Given_ProjectsSwitchedOff_When_AProjectDetailPathIsRequested_Then_ItIsRewrittenToTheNotFoundRoute", () => {
         siteConfig.sections.projects = false;
 
-        expect(rewriteTarget("/Projects/personal-fintech-app")).toBe("http://localhost:3000/_not-found");
+        expect(rewriteTarget("/Projects/sample-project")).toBe("http://localhost:3000/_not-found");
     });
 
     it("Given_ProjectsSwitchedOn_When_AProjectDetailPathIsRequested_Then_TheRequestContinuesToThePage", () => {
         siteConfig.sections.projects = true;
 
-        expect(rewriteTarget("/Projects/personal-fintech-app")).toBeNull();
+        expect(rewriteTarget("/Projects/sample-project")).toBeNull();
     });
 
     it("Given_TheProxyMatcher_When_AProjectDetailPathIsChecked_Then_ItIsCovered", () => {
-        expect(matcherCovers("/Projects/personal-fintech-app")).toBe(true);
+        expect(matcherCovers("/Projects/sample-project")).toBe(true);
     });
 });
 
@@ -191,7 +191,7 @@ describe("getCanonicalRedirectPath", () => {
     });
 
     it("Given_ALowercaseProjectDetailPath_When_Resolved_Then_TheCanonicalProjectDetailPathIsReturned", () => {
-        expect(getCanonicalRedirectPath("/projects/personal-fintech-app")).toBe("/Projects/personal-fintech-app");
+        expect(getCanonicalRedirectPath("/projects/sample-project")).toBe("/Projects/sample-project");
     });
 
     it("Given_ALowercaseProjectDetailPathWithAMixedCaseSlug_When_Resolved_Then_TheSlugKeepsItsCase", () => {
@@ -203,17 +203,17 @@ describe("getCanonicalRedirectPath", () => {
     });
 
     it("Given_ALowercaseProjectDetailPathWithATrailingSlash_When_Resolved_Then_TheCanonicalPathWithoutTheSlashIsReturned", () => {
-        expect(getCanonicalRedirectPath("/projects/personal-fintech-app/")).toBe("/Projects/personal-fintech-app");
+        expect(getCanonicalRedirectPath("/projects/sample-project/")).toBe("/Projects/sample-project");
     });
 
-    it.each(["/", "/AboutMe", "/Experience", "/Projects", "/Projects/personal-fintech-app", "/Contact", "/Articles", "/StyleGuide"])(
+    it.each(["/", "/AboutMe", "/Experience", "/Projects", "/Projects/sample-project", "/Contact", "/Articles", "/StyleGuide"])(
         "Given_TheCanonicalRoute_%s_When_Resolved_Then_NoRedirectIsReturned",
         (canonical) => {
             expect(getCanonicalRedirectPath(canonical)).toBeUndefined();
         },
     );
 
-    it.each(["/ABOUTME", "/Aboutme", "/aboutMe", "/PROJECTS/personal-fintech-app", "/Projects/personal-fintech-app"])(
+    it.each(["/ABOUTME", "/Aboutme", "/aboutMe", "/PROJECTS/sample-project", "/Projects/sample-project"])(
         "Given_TheOddCasing_%s_When_Resolved_Then_NoRedirectIsReturned",
         (oddCasing) => {
             expect(getCanonicalRedirectPath(oddCasing)).toBeUndefined();
@@ -221,7 +221,7 @@ describe("getCanonicalRedirectPath", () => {
     );
 
     it("Given_ALowercaseProjectPathWithMoreThanOneSegment_When_Resolved_Then_NoRedirectIsReturned", () => {
-        expect(getCanonicalRedirectPath("/projects/personal-fintech-app/extra")).toBeUndefined();
+        expect(getCanonicalRedirectPath("/projects/sample-project/extra")).toBeUndefined();
     });
 
     it("Given_AnUnknownPath_When_Resolved_Then_NoRedirectIsReturned", () => {
@@ -254,14 +254,14 @@ describe("proxy lowercase redirects", () => {
     });
 
     it("Given_ALowercaseProjectDetailPath_When_Requested_Then_TheLocationIsTheCanonicalProjectDetailPath", () => {
-        expect(redirectLocation("/projects/can-of-books")).toBe("http://localhost:3000/Projects/can-of-books");
+        expect(redirectLocation("/projects/sample-other-project")).toBe("http://localhost:3000/Projects/sample-other-project");
     });
 
     it("Given_ASwitchedOffSectionInLowerCase_When_Requested_Then_ItStillRedirectsToTheCanonicalRouteFirst", () => {
         expect(redirectLocation("/articles")).toBe("http://localhost:3000/Articles");
     });
 
-    it.each(["/AboutMe", "/Experience", "/Projects", "/Projects/personal-fintech-app", "/Contact", "/StyleGuide", "/"])(
+    it.each(["/AboutMe", "/Experience", "/Projects", "/Projects/sample-project", "/Contact", "/StyleGuide", "/"])(
         "Given_TheCanonicalRoute_%s_When_Requested_Then_ItIsNotRedirected",
         (canonical) => {
             expect(redirectLocation(canonical)).toBeNull();
@@ -273,7 +273,7 @@ describe("proxy lowercase redirects", () => {
     });
 
     it("Given_TheProxyMatcher_When_LowercaseAliasesAreChecked_Then_EveryAliasAndItsTrailingSlashVariantIsCovered", () => {
-        const lowercaseAliases = ["/aboutme", "/experience", "/projects", "/projects/can-of-books", "/contact", "/articles", "/styleguide"];
+        const lowercaseAliases = ["/aboutme", "/experience", "/projects", "/projects/sample-other-project", "/contact", "/articles", "/styleguide"];
 
         expect(lowercaseAliases.flatMap((alias) => [alias, alias + "/"]).every(matcherCovers)).toBe(true);
     });
@@ -287,14 +287,14 @@ describe("getTrailingSlashRedirectPath", () => {
         ["/contact/", "/Contact"],
         ["/articles/", "/Articles"],
         ["/styleguide/", "/StyleGuide"],
-        ["/projects/can-of-books/", "/Projects/can-of-books"],
+        ["/projects/sample-other-project/", "/Projects/sample-other-project"],
     ])("Given_TheLowercaseAliasWithATrailingSlash_%s_When_Resolved_Then_TheCanonicalRouteIsReturned", (alias, canonical) => {
         expect(getTrailingSlashRedirectPath(alias)).toBe(canonical);
     });
 
     it.each([
         ["/AboutMe/", "/AboutMe"],
-        ["/Projects/personal-fintech-app/", "/Projects/personal-fintech-app"],
+        ["/Projects/sample-project/", "/Projects/sample-project"],
         ["/ABOUTME/", "/ABOUTME"],
         ["/does-not-exist/", "/does-not-exist"],
     ])("Given_ThePathWithATrailingSlash_%s_When_Resolved_Then_TheSamePathWithoutTheSlashIsReturned", (path, expected) => {
@@ -324,9 +324,9 @@ describe("proxy trailing slash redirects", () => {
 
     it.each([
         ["/aboutme/", "/AboutMe"],
-        ["/projects/can-of-books/", "/Projects/can-of-books"],
+        ["/projects/sample-other-project/", "/Projects/sample-other-project"],
         ["/AboutMe/", "/AboutMe"],
-        ["/Projects/personal-fintech-app/", "/Projects/personal-fintech-app"],
+        ["/Projects/sample-project/", "/Projects/sample-project"],
         ["/does-not-exist/", "/does-not-exist"],
     ])("Given_TheTrailingSlashPath_%s_When_Requested_Then_TheLocationIs_%s", (path, expected) => {
         expect(redirectLocation(path)).toBe("http://localhost:3000" + expected);
@@ -357,7 +357,7 @@ describe("proxy repeated trailing slash redirects", () => {
         ["/AboutMe///", "/AboutMe"],
         ["/aboutme///", "/AboutMe"],
         ["/projects//", "/Projects"],
-        ["/Projects/personal-fintech-app//", "/Projects/personal-fintech-app"],
+        ["/Projects/sample-project//", "/Projects/sample-project"],
         ["/ABOUTME//", "/ABOUTME"],
         ["/does-not-exist//", "/does-not-exist"],
     ])("Given_TheRepeatedTrailingSlashPath_%s_When_Requested_Then_TheLocationIs_%s", (path, expected) => {

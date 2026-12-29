@@ -1,5 +1,11 @@
 import AxeBuilder from "@axe-core/playwright";
 import {expect, Page, test} from "@playwright/test";
+import {allProjects, findProject, projectPath, user} from "./content";
+
+// Projects picked by their content, so the checks follow the configured projects (#412).
+const projectWithCaseStudy = user.subprojects.find((project) => Boolean(project.caseStudy)) ?? user.subprojects[0];
+const projectWithLinks = user.subprojects.find((project) => project.urlList.length > 0) ?? user.subprojects[0];
+const projectWithImages = findProject((project) => project.images.length > 0);
 
 const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
 const SCHEMES = ["light", "dark"] as const;
@@ -68,17 +74,41 @@ test.describe("Projects carousel and Details dialog (#395)", () => {
         }
     }
 
-    test("Single-image project cards hide carousel arrows", async ({page}) => {
-        await page.goto("/Projects", {waitUntil: "networkidle"});
+    // Carousel controls are checked per card, picked from the content by image count (#412, release PR #29).
+    const singleImageProjects = allProjects.filter((project) => project.images.length === 1);
+    const multiImageProjects = allProjects.filter((project) => project.images.length > 1);
+    const projectCard = (page: Page, title: string) =>
+        page.locator("article").filter({has: page.getByRole("heading", {name: title, exact: true})});
+    const arrowButtons = /^(Previous|Next) image/;
+    const dotButtons = /^Go to image/;
 
-        await expect(page.getByRole("button", {name: /^(Previous|Next) image/})).toHaveCount(0);
-    });
+    for (const project of singleImageProjects) {
+        test(`Given_TheProjectsPage_When_TheSingleImageCardFor_${project.slug}_IsShown_Then_ItHidesCarouselArrows`, async ({page}) => {
+            await page.goto("/Projects", {waitUntil: "networkidle"});
 
-    test("Single-image project cards hide the slide dots", async ({page}) => {
-        await page.goto("/Projects", {waitUntil: "networkidle"});
+            await expect(projectCard(page, project.title).getByRole("button", {name: arrowButtons})).toHaveCount(0);
+        });
 
-        await expect(page.getByRole("button", {name: /^Go to image/})).toHaveCount(0);
-    });
+        test(`Given_TheProjectsPage_When_TheSingleImageCardFor_${project.slug}_IsShown_Then_ItHidesTheSlideDots`, async ({page}) => {
+            await page.goto("/Projects", {waitUntil: "networkidle"});
+
+            await expect(projectCard(page, project.title).getByRole("button", {name: dotButtons})).toHaveCount(0);
+        });
+    }
+
+    for (const project of multiImageProjects) {
+        test(`Given_TheProjectsPage_When_TheMultiImageCardFor_${project.slug}_IsShown_Then_ItShowsCarouselArrows`, async ({page}) => {
+            await page.goto("/Projects", {waitUntil: "networkidle"});
+
+            await expect(projectCard(page, project.title).getByRole("button", {name: arrowButtons})).toHaveCount(2);
+        });
+
+        test(`Given_TheProjectsPage_When_TheMultiImageCardFor_${project.slug}_IsShown_Then_ItsSlideDotCountEqualsItsImageCount`, async ({page}) => {
+            await page.goto("/Projects", {waitUntil: "networkidle"});
+
+            await expect(projectCard(page, project.title).getByRole("button", {name: dotButtons})).toHaveCount(project.images.length);
+        });
+    }
 
     test("Project cards are not wrapped in a clickable link", async ({page}) => {
         await page.goto("/Projects", {waitUntil: "networkidle"});
@@ -88,14 +118,14 @@ test.describe("Projects carousel and Details dialog (#395)", () => {
 
     test("A project card shows its Read case study link beside Details", async ({page}) => {
         await page.goto("/Projects", {waitUntil: "networkidle"});
-        const card = page.locator("article").filter({has: page.getByRole("button", {name: "Details + for Stick Figure Adventure"})});
+        const card = page.locator("article").filter({has: page.getByRole("button", {name: "Details + for " + projectWithCaseStudy.title})});
 
-        await expect(card.getByRole("link", {name: "Read case study for Stick Figure Adventure"})).toBeVisible();
+        await expect(card.getByRole("link", {name: "Read case study for " + projectWithCaseStudy.title})).toBeVisible();
     });
 
     test("A project card shows labeled external link text", async ({page}) => {
         await page.goto("/Projects", {waitUntil: "networkidle"});
-        const card = page.locator("article").filter({has: page.getByRole("button", {name: "Details + for Speed Typing App"})});
+        const card = page.locator("article").filter({has: page.getByRole("button", {name: "Details + for " + projectWithLinks.title})});
 
         await expect(card.getByText("Frontend", {exact: true})).toBeVisible();
     });
@@ -188,14 +218,14 @@ test.describe("Projects carousel and Details dialog (#395)", () => {
     });
 
     test("The case-study hero uses the shared carousel region", async ({page}) => {
-        await page.goto("/Projects/personal-fintech-app", {waitUntil: "networkidle"});
+        await page.goto(projectPath(projectWithImages.slug), {waitUntil: "networkidle"});
 
-        await expect(page.getByRole("region", {name: "Personal Fintech App images"})).toHaveAttribute("aria-roledescription", "carousel");
+        await expect(page.getByRole("region", {name: projectWithImages.title + " images"})).toHaveAttribute("aria-roledescription", "carousel");
     });
 
     test("The case-study page passes axe in dark mode", async ({page}) => {
         await page.emulateMedia({colorScheme: "dark"});
-        await page.goto("/Projects/speed-typing-app", {waitUntil: "networkidle"});
+        await page.goto(projectPath(allProjects[0].slug), {waitUntil: "networkidle"});
         const results = await new AxeBuilder({page}).withTags(WCAG_TAGS).analyze();
 
         expect(results.violations).toEqual([]);

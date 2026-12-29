@@ -23,13 +23,6 @@ export interface IHeroPortrait {
 
 export type HeroAside = IHeroGlanceCard | IHeroPortrait;
 
-/**
- * Optional content for the right half of the desktop hero.
- * Left unset until real copy is confirmed (#363), so the hero stays a single full-width column.
- * Set it to a glance card or a portrait to turn on the two-column desktop layout.
- */
-export const heroAside: HeroAside | undefined = undefined;
-
 const hasText = (value: string | undefined): boolean => Boolean(value && value.trim());
 
 /** Rows that have both a label and a value, trimmed. */

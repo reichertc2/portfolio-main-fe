@@ -35,7 +35,7 @@ Most edits live in three files:
 
 - **Route-backed sections** (`about`, `experience`, `projects`, `articles`, `contact`, `styleGuide`): set any flag to `false` in `siteConfig.sections`. Switching a section off hides its nav link, removes it from `/sitemap.xml`, and returns HTTP 404 for its route.
 - **Style Guide (`/StyleGuide`):** enabled by default so you can preview your theme token changes. Set `sections.styleGuide: false` before going live.
-- **Testimonials:** set `testimonials.enabled: false` in `src/site.config.ts` or set `testimonials: []` in `data/user.ts` to omit the section completely.
+- **Testimonials:** set `testimonials.enabled: false` in `src/site.config.ts` or set `testimonials: []` in `src/content/testimonials.ts` to omit the section completely.
 
 ### Language & UI Copy (i18n Readiness)
 
@@ -64,7 +64,7 @@ Most edits live in three files:
 ## Upgrading
 
 - Review [CHANGELOG.md](../CHANGELOG.md) before pulling a newer release to see what changed.
-- Keeping your personal content in `data/user.ts`, settings in `src/site.config.ts`, and palette in `src/app/_styles/theme.css` minimizes merge conflicts when updating template files.
+- Keeping your personal content in `src/content/`, settings in `src/site.config.ts`, and palette in `src/app/_styles/theme.css` minimizes merge conflicts when updating template files.
 - After upgrading, run `npm ci && npm run lint && npm run type-check && npm test && npm run build` to confirm everything passes.
 
 ## Frequently Asked Questions
@@ -79,7 +79,7 @@ Set `sections.styleGuide: false` in `src/site.config.ts`. `/StyleGuide` will ret
 Yes. Leave `testimonials: []` (or set `testimonials.enabled: false`) to hide the section completely. With 1, 2, 3, or 4 quotes, the grid automatically adjusts columns so there are no awkward orphan cards on tablet or desktop screens.
 
 **How do I replace the resume PDF and logo?**
-Replace `public/Resume.pdf` (or update `siteConfig.resume.path`) and replace `public/logo_mark.svg` (or point `siteConfig.site.logo.image` to your own image import).
+Replace `public/persona/Resume.pdf` (or update `siteConfig.resume.path`; the old `/Resume.pdf` link redirects to it) and replace `public/persona/logo_mark.svg` (or point `siteConfig.site.logo.image` to your own image).
 
 **Can I use this template for more than one site or redistribute it?**
 Each purchase covers a single personal or single-client portfolio website under a commercial no-resale license. See [LICENSE](../LICENSE) for full terms.
@@ -89,7 +89,7 @@ Each purchase covers a single personal or single-client portfolio website under 
 **Included with your purchase:**
 - Clarifying documentation and setup steps in this repository
 - Fixing reproducible defects in the unmodified template code
-- Guidance on configuring `site.config.ts`, `data/user.ts`, `theme.css`, Web3Forms, or built-in analytics providers
+- Guidance on configuring `site.config.ts`, `src/content/`, `theme.css`, Web3Forms, or built-in analytics providers
 
 **Not included:**
 - Custom feature development, bespoke redesigns, or third-party CMS/backend integrations

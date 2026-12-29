@@ -10,7 +10,7 @@ import RoleImpactCallout from "./Experience/Standard/RoleImpactCallout";
 import RoleStackTags from "./Experience/Standard/RoleStackTags";
 import {siteConfig} from "@/site.config";
 import type {IJobInfo} from "@/app/_models/user";
-import logo from "../../../public/logo_mark.svg";
+const logo = "/persona/fixture-logo.svg";
 
 const job = (overrides: Partial<IJobInfo>): IJobInfo => ({
     id: "a",
@@ -24,8 +24,8 @@ const job = (overrides: Partial<IJobInfo>): IJobInfo => ({
 
 const jobs: IJobInfo[] = [
     job({id: "a", CompanyName: "Alpha Co", Position: "Engineer"}),
-    job({id: "b", CompanyName: "Beta Co", Position: "Lead", Tenure: "February - August 2022"}),
-    job({id: "c", CompanyName: "Gamma Co", Position: "Manager", Tenure: "May 2019 - July 2021"}),
+    job({id: "b", CompanyName: "Beta Co", Position: "Lead", Tenure: "February - August 2021"}),
+    job({id: "c", CompanyName: "Gamma Co", Position: "Manager", Tenure: "May 2016 - July 2018"}),
 ];
 
 const tabs = () => screen.getAllByRole("tab");
@@ -105,7 +105,7 @@ describe("Experience timeline ARIA", () => {
     it("Given_Jobs_When_Rendered_Then_EachDesktopRailRowShowsTheTenure", () => {
         render(<TabSelector jobExperience={jobs}/>);
 
-        expect(tabs()[2]).toHaveTextContent("May 2019 - July 2021");
+        expect(tabs()[2]).toHaveTextContent("May 2016 - July 2018");
     });
 
     it("Given_Jobs_When_Rendered_Then_EachRailRowHasADecorativeNodeDot", () => {
@@ -339,7 +339,7 @@ describe("Experience role detail panel", () => {
         render(<Experience jobExperience={jobs}/>);
         fireEvent.click(tabs()[1]);
 
-        expect(screen.getByRole("tabpanel").querySelector("p.tabular-nums")).toHaveTextContent(/^February - August 2022$/);
+        expect(screen.getByRole("tabpanel").querySelector("p.tabular-nums")).toHaveTextContent(/^February - August 2021$/);
     });
 
     it("Given_AnUnparseableTenure_When_Rendered_Then_NoNaNOrUndefinedIsShown", () => {
@@ -350,9 +350,9 @@ describe("Experience role detail panel", () => {
     });
 
     it("Given_APresentRole_When_RenderedWithAClock_Then_TheDurationIsCalculatedFromThatClock", () => {
-        render(<Experience jobExperience={[job({Tenure: "December 2024 - Present"})]} now={new Date(2026, 11, 27)}/>);
+        render(<Experience jobExperience={[job({Tenure: "December 2023 - Present"})]} now={new Date(2026, 11, 27)}/>);
 
-        expect(screen.getByRole("tabpanel").querySelector("p.tabular-nums")).toHaveTextContent(/^December 2024 - Present · 2 yrs 1 mo$/);
+        expect(screen.getByRole("tabpanel").querySelector("p.tabular-nums")).toHaveTextContent(/^December 2023 - Present · 3 yrs 1 mo$/);
     });
 
     it("Given_AnExplicitDuration_When_Rendered_Then_TheOverrideIsShown", () => {
@@ -490,31 +490,31 @@ describe("Experience optional Impact and stack", () => {
 
 describe("Experience company monogram", () => {
     it("Given_NoLogo_When_Rendered_Then_TheInitialsMonogramIsShown", () => {
-        render(<CompanyMonogram companyName="Medical Solutions"/>);
+        render(<CompanyMonogram companyName="Example Systems"/>);
 
-        expect(screen.getByText("MS")).toBeInTheDocument();
+        expect(screen.getByText("ES")).toBeInTheDocument();
     });
 
     it("Given_NoLogo_When_Rendered_Then_TheMonogramIsDecorative", () => {
-        render(<CompanyMonogram companyName="Medical Solutions"/>);
+        render(<CompanyMonogram companyName="Example Systems"/>);
 
-        expect(screen.getByText("MS")).toHaveAttribute("aria-hidden", "true");
+        expect(screen.getByText("ES")).toHaveAttribute("aria-hidden", "true");
     });
 
     it("Given_TheNeutralTone_When_Rendered_Then_TheMonogramUsesThePageBackground", () => {
-        render(<CompanyMonogram companyName="Unite Digital" tone="neutral"/>);
+        render(<CompanyMonogram companyName="Sample Cloud" tone="neutral"/>);
 
-        expect(screen.getByText("UD")).toHaveClass("bg-page");
+        expect(screen.getByText("SC")).toHaveClass("bg-page");
     });
 
     it("Given_ALogo_When_Rendered_Then_TheLogoImageReplacesTheInitials", () => {
-        render(<CompanyMonogram companyName="Medical Solutions" logo={logo}/>);
+        render(<CompanyMonogram companyName="Example Systems" logo={logo}/>);
 
-        expect(screen.queryByText("MS")).not.toBeInTheDocument();
+        expect(screen.queryByText("ES")).not.toBeInTheDocument();
     });
 
     it("Given_ALogo_When_Rendered_Then_TheLogoIsDecorative", () => {
-        const {container} = render(<CompanyMonogram companyName="Medical Solutions" logo="/logo_mark.svg"/>);
+        const {container} = render(<CompanyMonogram companyName="Example Systems" logo="/persona/fixture-logo.svg"/>);
 
         expect(container.querySelector("img")).toHaveAttribute("aria-hidden", "true");
     });
@@ -643,7 +643,7 @@ describe("Experience duration wrapping", () => {
     });
 
     it("Given_ARoleWithoutADuration_When_Rendered_Then_NoDurationPieceIsRendered", () => {
-        render(<Experience jobExperience={[job({Tenure: "February - August 2022"})]}/>);
+        render(<Experience jobExperience={[job({Tenure: "February - August 2021"})]}/>);
 
         expect(screen.queryByTestId("role-duration")).not.toBeInTheDocument();
     });

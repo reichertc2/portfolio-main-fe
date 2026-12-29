@@ -8,7 +8,7 @@ const isSourceLink = (link: IUrl): boolean => {
 };
 
 /**
- * Accessible name for a project's icon-only link, e.g. "View Speed Typing App source code on GitHub (2)".
+ * Accessible name for a project's icon-only link, e.g. "View Sample App source code on GitHub (2)".
  * When a project has more than one link of the same kind, the link's position is added so the names stay unique.
  */
 export const getProjectLinkLabel = (
