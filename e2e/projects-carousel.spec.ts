@@ -85,14 +85,18 @@ test.describe("Projects carousel and Details dialog (#395)", () => {
     for (const project of singleImageProjects) {
         test(`Given_TheProjectsPage_When_TheSingleImageCardFor_${project.slug}_IsShown_Then_ItHidesCarouselArrows`, async ({page}) => {
             await page.goto("/Projects", {waitUntil: "networkidle"});
+            const card = projectCard(page, project.title);
+            await card.waitFor({state: "visible"});
 
-            await expect(projectCard(page, project.title).getByRole("button", {name: arrowButtons})).toHaveCount(0);
+            await expect(card.getByRole("button", {name: arrowButtons})).toHaveCount(0);
         });
 
         test(`Given_TheProjectsPage_When_TheSingleImageCardFor_${project.slug}_IsShown_Then_ItHidesTheSlideDots`, async ({page}) => {
             await page.goto("/Projects", {waitUntil: "networkidle"});
+            const card = projectCard(page, project.title);
+            await card.waitFor({state: "visible"});
 
-            await expect(projectCard(page, project.title).getByRole("button", {name: dotButtons})).toHaveCount(0);
+            await expect(card.getByRole("button", {name: dotButtons})).toHaveCount(0);
         });
     }
 
